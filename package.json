@@ -1,0 +1,61 @@
+{
+  "name": "@webduudoung/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "bun@1.4.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "bun tools/scripts/patch-nitropack-trailing-slash.mjs && bun tools/scripts/patch-nx-run-commands-listeners.mjs && bun tools/scripts/patch-nx-no-color.mjs && bun tools/scripts/patch-nx-workspace-drive-letter.mjs",
+    "nx:daemon": "node tools/scripts/run-nx-with-daemon.mjs daemon",
+    "nx:daemon:start": "node tools/scripts/run-nx-with-daemon.mjs daemon --start",
+    "dev": "node tools/scripts/run-nx-with-daemon.mjs daemon --start && node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:serve --outputStyle=stream",
+    "build": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:build",
+    "preview": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:preview",
+    "lint": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:lint",
+    "test": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:test",
+    "typecheck": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@nuxt/devtools": "^3.4.4",
+    "@nuxt/eslint-config": "^1.16.0",
+    "@nuxt/kit": "^4.6.3",
+    "@nuxtjs/google-fonts": "^3.2.0",
+    "@nx/devkit": "23.3.0",
+    "@nx/eslint": "23.3.0",
+    "@nx/eslint-plugin": "23.3.0",
+    "@nx/js": "23.3.0",
+    "@nx/nuxt": "23.3.0",
+    "@nx/vite": "23.3.0",
+    "@nx/vitest": "23.3.0",
+    "@nx/workspace": "23.3.0",
+    "@types/node": "26.1.2",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "@vitest/coverage-v8": "^5.0.5",
+    "@vue/test-utils": "^2.4.11",
+    "eslint": "^10.8.0",
+    "eslint-config-prettier": "^10.1.8",
+    "h3": "^1.15.11",
+    "jsdom": "^30.0.1",
+    "jsonc-eslint-parser": "^3.1.0",
+    "nuxt": "^4.6.3",
+    "nx": "23.3.0",
+    "prettier": "~3.9.6",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.65.0",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "vue": "^3.5.43",
+    "vue-router": "^5.4.0",
+    "vue-tsc": "^3.3.8"
+  },
+  "workspaces": [
+    "apps/*"
+  ]
+}

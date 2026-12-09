@@ -1,0 +1,56 @@
+{
+  "name": "@webduudoung/webduudoung-app",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "targets": {
+      "serve": {
+        "executor": "nx:run-commands",
+        "continuous": true,
+        "options": {
+          "command": "node ../../tools/scripts/ensure-port-available.mjs 4200 localhost && nuxt dev --port 4200",
+          "cwd": "apps/webduudoung-app",
+          "env": {
+            "NODE_OPTIONS": "--max-old-space-size=6144"
+          }
+        }
+      },
+      "nuxi:prepare": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "nuxi prepare apps/webduudoung-app"
+        }
+      },
+      "build": {
+        "cache": false,
+        "dependsOn": [
+          "nuxi:prepare"
+        ]
+      },
+      "build-static": {
+        "cache": false
+      },
+      "preview": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "nuxt preview",
+          "cwd": "apps/webduudoung-app"
+        }
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "nuxi:prepare"
+        ],
+        "options": {
+          "command": "nuxt typecheck",
+          "cwd": "apps/webduudoung-app"
+        }
+      }
+    }
+  }
+}
