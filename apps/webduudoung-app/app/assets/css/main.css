@@ -134,11 +134,29 @@
   .tarot-card-front-surface {
     background:
       radial-gradient(
-        circle at 50% 24%,
-        rgba(212, 175, 55, 0.16),
-        transparent 56%
+        circle at 50% 28%,
+        rgba(255, 252, 242, 0.92),
+        transparent 62%
       ),
-      linear-gradient(175deg, #211548 0%, #130f2d 58%, #0e1633 100%);
+      linear-gradient(175deg, #fbf5e6 0%, #f4ead2 54%, #ebdcbe 100%);
+  }
+
+  .tarot-deck-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+  }
+
+  .tarot-deck-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .tarot-deck-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .tarot-deck-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(212, 175, 55, 0.35);
+    border-radius: 9999px;
   }
 }
 

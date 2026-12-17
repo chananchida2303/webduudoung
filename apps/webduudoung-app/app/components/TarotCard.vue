@@ -164,30 +164,30 @@ const handleClick = () => {
       :class="{ 'is-flipped': isVisuallyFlipped }"
       :data-flipped="isVisuallyFlipped ? 'true' : 'false'"
     >
-      <!-- Card Back -->
+      <!-- Card Back (Dark Purple + Gold Pattern + Thin Cream Outer Trim) -->
       <div
-        class="tarot-card-face tarot-card-back tarot-card-back-pattern border border-[#d4af37]/65 p-2 shadow-xl"
+        class="tarot-card-face tarot-card-back tarot-card-back-pattern border-2 border-[#f3e6cc]/85 p-1.5 shadow-[0_10px_24px_rgba(4,2,14,0.7)]"
       >
         <div
-          class="relative flex h-full w-full flex-col items-center justify-center rounded-lg border border-[#d4af37]/35 bg-[#120b2c]/50"
+          class="relative flex h-full w-full flex-col items-center justify-center rounded-[0.55rem] border border-[#d4af37]/60 bg-[#120b2c]/55"
         >
           <span
-            class="absolute top-1.5 left-1.5 h-2.5 w-2.5 border-t border-l border-[#d4af37]/70"
+            class="absolute top-1.5 left-1.5 h-2 w-2 border-t border-l border-[#d4af37]/80"
           />
           <span
-            class="absolute top-1.5 right-1.5 h-2.5 w-2.5 border-t border-r border-[#d4af37]/70"
+            class="absolute top-1.5 right-1.5 h-2 w-2 border-t border-r border-[#d4af37]/80"
           />
           <span
-            class="absolute bottom-1.5 left-1.5 h-2.5 w-2.5 border-b border-l border-[#d4af37]/70"
+            class="absolute bottom-1.5 left-1.5 h-2 w-2 border-b border-l border-[#d4af37]/80"
           />
           <span
-            class="absolute right-1.5 bottom-1.5 h-2.5 w-2.5 border-r border-b border-[#d4af37]/70"
+            class="absolute right-1.5 bottom-1.5 h-2 w-2 border-r border-b border-[#d4af37]/80"
           />
 
           <svg
             viewBox="0 0 64 64"
             aria-hidden="true"
-            class="h-10 w-10 text-[#d4af37]/85 transition-transform duration-500 group-hover:scale-110"
+            class="h-10 w-10 text-[#e6c667] transition-transform duration-500 group-hover:scale-110"
             :class="{
               'h-7 w-7': size === 'xs',
               'h-14 w-14': size === 'lg',
@@ -205,7 +205,7 @@ const handleClick = () => {
             <polygon
               points="32,8 37,27 56,32 37,37 32,56 27,37 8,32 27,27"
               fill="currentColor"
-              fill-opacity="0.22"
+              fill-opacity="0.24"
               stroke="currentColor"
               stroke-width="1.4"
             />
@@ -214,16 +214,17 @@ const handleClick = () => {
 
           <span
             v-if="backLabel"
-            class="mt-2 font-tarot-serif text-[11px] tracking-[0.2em] text-[#f0d78c]/80"
+            class="mt-2 font-tarot-serif text-[10px] tracking-[0.2em] text-[#f3e6cc]/85"
           >
             {{ backLabel }}
           </span>
         </div>
       </div>
 
-      <!-- Card Front -->
+      <!-- Card Front (Antique Cream / Ivory Parchment + Gold Frame + Deep Indigo Ink) -->
       <div
-        class="tarot-card-face tarot-card-front tarot-card-front-surface border-2 border-[#d4af37]/80 shadow-[0_14px_32px_rgba(6,3,18,0.72)]"
+        data-card-front="cream"
+        class="tarot-card-face tarot-card-front tarot-card-front-surface border-2 border-[#e6cc86] shadow-[0_0_26px_rgba(240,215,140,0.22),0_14px_32px_rgba(6,3,18,0.72)]"
       >
         <div
           v-if="card"
@@ -231,7 +232,7 @@ const handleClick = () => {
           :class="{ 'rotate-180': isReversed }"
           :data-reversed="isReversed ? 'true' : 'false'"
         >
-          <!-- Optional Real Image Overlay (auto-falls back to ornate typographic card if missing) -->
+          <!-- Optional Real Image Overlay (auto-falls back to ornate cream card if missing) -->
           <img
             v-if="resolvedImageSrc && !imageFailed"
             :src="resolvedImageSrc"
@@ -242,44 +243,44 @@ const handleClick = () => {
             @error="imageFailed = true"
           />
 
-          <!-- Ornate Fallback Design -->
+          <!-- Ornate Antique Cream Fallback Design -->
           <div
             v-if="!imageLoaded || imageFailed"
-            class="relative z-10 flex h-full w-full flex-col items-center justify-between rounded-lg border border-[#d4af37]/45 bg-gradient-to-b from-[#251752]/90 via-[#151034]/95 to-[#0d1633]/95 px-2 py-2.5 text-center"
+            class="relative z-10 flex h-full w-full flex-col items-center justify-between rounded-lg border border-[#b99335]/75 bg-[#fbf4e3]/70 px-2 py-2.5 text-center shadow-[inset_0_0_0_2px_rgba(246,236,214,0.9),inset_0_0_0_3px_rgba(185,147,53,0.38)]"
           >
             <div class="flex w-full items-center justify-between px-1">
-              <span class="text-[9px] text-[#d4af37]/75">✦</span>
+              <span class="text-[9px] text-[#a77e22]">✦</span>
               <span
-                class="font-tarot-serif font-semibold tracking-[0.18em] text-[#f0d78c]"
+                class="font-tarot-serif font-bold tracking-[0.18em] text-[#221740]"
                 :class="size === 'xs' ? 'text-[10px]' : 'text-xs sm:text-sm'"
               >
                 {{ romanNumeral }}
               </span>
-              <span class="text-[9px] text-[#d4af37]/75">✦</span>
+              <span class="text-[9px] text-[#a77e22]">✦</span>
             </div>
 
             <div class="my-auto flex flex-col items-center px-1">
               <div
-                class="mb-2 flex items-center justify-center rounded-full border border-[#d4af37]/45 bg-[#d4af37]/10"
+                class="mb-2 flex items-center justify-center rounded-full border border-[#b99335]/70 bg-gradient-to-b from-[#23164a] to-[#13193b] shadow-[0_4px_12px_rgba(28,20,56,0.22)]"
                 :class="
                   size === 'xs'
                     ? 'h-8 w-8'
                     : size === 'sm'
                       ? 'h-11 w-11'
                       : size === 'lg'
-                        ? 'h-20 w-20'
+                        ? 'h-22 w-22'
                         : 'h-14 w-14'
                 "
               >
                 <svg
                   viewBox="0 0 48 48"
                   aria-hidden="true"
-                  class="h-2/3 w-2/3 text-[#e8c96b]"
+                  class="h-2/3 w-2/3 text-[#f0d78c]"
                 >
                   <path
                     d="M24 4 L28 18 L42 24 L28 30 L24 44 L20 30 L6 24 L20 18 Z"
                     fill="currentColor"
-                    fill-opacity="0.25"
+                    fill-opacity="0.3"
                     stroke="currentColor"
                     stroke-width="1.5"
                   />
@@ -288,7 +289,7 @@ const handleClick = () => {
               </div>
 
               <p
-                class="font-tarot-serif leading-tight font-semibold tracking-wide text-[#f7e5b0]"
+                class="font-tarot-serif leading-tight font-bold tracking-wide text-[#1c1438]"
                 :class="
                   size === 'xs'
                     ? 'text-[9px]'
@@ -304,7 +305,7 @@ const handleClick = () => {
 
               <p
                 v-if="size !== 'xs'"
-                class="mt-1 line-clamp-2 leading-snug text-[#e9dfc8]/90"
+                class="mt-1 line-clamp-2 leading-snug font-medium text-[#463664]"
                 :class="
                   size === 'sm'
                     ? 'text-[10px]'
@@ -318,7 +319,7 @@ const handleClick = () => {
             </div>
 
             <div
-              class="w-full border-t border-[#d4af37]/30 pt-1 text-center font-tarot-serif uppercase tracking-[0.18em] text-[#d4af37]/80"
+              class="w-full border-t border-[#b99335]/45 pt-1 text-center font-tarot-serif font-semibold uppercase tracking-[0.18em] text-[#8d6818]"
               :class="size === 'xs' ? 'text-[7px]' : 'text-[9px]'"
             >
               {{ card.arcana }} Arcana
@@ -328,11 +329,9 @@ const handleClick = () => {
           <!-- Caption overlay when real image is loaded -->
           <div
             v-if="imageLoaded && !imageFailed && size !== 'xs'"
-            class="relative z-10 mt-auto rounded-md bg-[#090617]/80 px-2 py-1 text-center backdrop-blur-sm"
+            class="relative z-10 mt-auto rounded-md border border-[#b99335]/50 bg-[#fbf4e3]/92 px-2 py-1 text-center backdrop-blur-sm"
           >
-            <p
-              class="font-tarot-serif text-[11px] font-semibold text-[#f0d78c]"
-            >
+            <p class="font-tarot-serif text-[11px] font-bold text-[#1c1438]">
               {{ card.name_en }}
             </p>
           </div>
@@ -341,11 +340,11 @@ const handleClick = () => {
         <!-- Orientation Corner Indicator (always upright for legibility) -->
         <span
           v-if="card && size !== 'xs'"
-          class="pointer-events-none absolute top-1.5 right-1.5 z-20 rounded-full px-1.5 py-0.5 text-[9px] font-medium backdrop-blur-sm"
+          class="pointer-events-none absolute top-1.5 right-1.5 z-20 rounded-full px-2 py-0.5 text-[9px] font-semibold shadow-sm"
           :class="
             isReversed
-              ? 'border border-amber-400/50 bg-[#2a1222]/85 text-amber-200'
-              : 'border border-[#d4af37]/45 bg-[#110b26]/80 text-[#f0d78c]'
+              ? 'border border-rose-400/70 bg-[#5c1d2e] text-[#fde2e7]'
+              : 'border border-[#b99335]/70 bg-[#1e1440] text-[#f7e5b0]'
           "
         >
           {{ isReversed ? 'กลับหัว' : 'ตั้งตรง' }}
