@@ -1,25 +1,164 @@
 @import 'tailwindcss';
 
 @layer base {
+  /* ==========================================================================
+     Default Theme: Lavender Mist (Light, Modern, Approachable Mystic)
+     ========================================================================== */
   :root {
-    --tarot-bg-deep: #090617;
-    --tarot-bg-midnight: #120c29;
-    --tarot-bg-indigo: #0d1530;
-    --tarot-gold: #d4af37;
-    --tarot-gold-soft: #f0d78c;
-    --tarot-cream: #f5efe0;
-    --tarot-cream-muted: #c9bda6;
+    --tarot-page-bg: #f8f5fc;
+    --tarot-page-gradient:
+      radial-gradient(
+        circle at 14% 10%,
+        rgba(155, 126, 245, 0.22),
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 86% 14%,
+        rgba(226, 188, 104, 0.22),
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 50% 92%,
+        rgba(196, 181, 253, 0.2),
+        transparent 52%
+      ),
+      linear-gradient(160deg, #f8f5fc 0%, #f1eaf9 52%, #fcf7ee 100%);
+    --tarot-hero-glow: rgba(139, 92, 246, 0.14);
+
+    --tarot-text: #271c47;
+    --tarot-text-strong: #1f163b;
+    --tarot-text-muted: #62567d;
+    --tarot-text-soft: #75698f;
+    --tarot-label: #8c691c;
+    --tarot-gold: #c49a3a;
+    --tarot-gold-soft: #8c691c;
+    --tarot-hero-title-gradient: linear-gradient(
+      90deg,
+      #3b2875 0%,
+      #6347c7 50%,
+      #9a7420 100%
+    );
+
+    --tarot-panel-bg: rgba(255, 255, 255, 0.86);
+    --tarot-panel-border: #e2d6f3;
+    --tarot-panel-shadow:
+      0 16px 40px rgba(94, 66, 184, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --tarot-divider: #e7ddf5;
+
+    --tarot-surface-soft: #f7f3fc;
+    --tarot-surface-soft-border: #e4daf3;
+    --tarot-surface-card: #fdfbfe;
+    --tarot-surface-card-border: #e4daf3;
+    --tarot-placeholder-bg: rgba(247, 243, 252, 0.82);
+    --tarot-placeholder-border: rgba(155, 126, 214, 0.42);
+
+    --tarot-option-bg: #faf7fe;
+    --tarot-option-hover-bg: #f1eafb;
+    --tarot-option-border: #e5dcf5;
+    --tarot-option-hover-border: #c5b0e8;
+    --tarot-option-text: #312457;
+    --tarot-option-sub: #6b6085;
+
+    --tarot-option-active-bg: #583db5;
+    --tarot-option-active-border: #c8a041;
+    --tarot-option-active-shadow: 0 8px 22px rgba(88, 61, 181, 0.24);
+    --tarot-option-active-text: #ffffff;
+    --tarot-option-active-sub: #ebe4ff;
+
+    --tarot-btn-bg: linear-gradient(135deg, #6144c2 0%, #7d5de0 100%);
+    --tarot-btn-text: #ffffff;
+    --tarot-btn-shadow: 0 8px 22px rgba(97, 68, 194, 0.28);
+    --tarot-btn-shadow-hover: 0 12px 28px rgba(97, 68, 194, 0.38);
+
+    --tarot-input-bg: #ffffff;
+    --tarot-input-border: #d8c9ee;
+    --tarot-input-text: #271c47;
+    --tarot-input-placeholder: #978bad;
+
+    --tarot-switch-off-bg: #dfd5ee;
+    --tarot-switch-off-border: #cbbce3;
+    --tarot-switch-on-bg: #583db5;
+    --tarot-switch-on-border: #c8a041;
+    --tarot-switch-thumb-off: #ffffff;
+    --tarot-switch-thumb-on: #ffffff;
+
+    --tarot-badge-bg: #f2ecfc;
+    --tarot-badge-border: #d5c4f0;
+    --tarot-badge-text: #5137a8;
+
+    --tarot-status-pending-bg: #f3ecfc;
+    --tarot-status-pending-border: #d4c1f0;
+    --tarot-status-pending-text: #4d33a6;
+
+    --tarot-status-done-bg: #eaf7f0;
+    --tarot-status-done-border: #a5dbbe;
+    --tarot-status-done-text: #1c6943;
+
+    --tarot-orient-upright-bg: #eaf7f0;
+    --tarot-orient-upright-border: #a5dbbe;
+    --tarot-orient-upright-text: #1c6943;
+    --tarot-orient-reversed-bg: #fdf1eb;
+    --tarot-orient-reversed-border: #efc0a8;
+    --tarot-orient-reversed-text: #9c3f1d;
+
+    --tarot-keyword-bg: #f4effc;
+    --tarot-keyword-border: #dfd3f2;
+    --tarot-keyword-text: #563ca8;
+
+    --tarot-advice-bg: linear-gradient(135deg, #fbf4e2 0%, #f3ecfc 100%);
+    --tarot-advice-border: #dfc580;
+    --tarot-advice-label: #8a6412;
+    --tarot-advice-text: #312457;
+
+    --tarot-deck-back-bg:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(239, 211, 137, 0.22) 0%,
+        transparent 58%
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(239, 211, 137, 0.06) 0px,
+        rgba(239, 211, 137, 0.06) 2px,
+        transparent 2px,
+        transparent 10px
+      ),
+      linear-gradient(160deg, #4f3b8a 0%, #382869 54%, #2f2559 100%);
+    --tarot-deck-back-trim: rgba(251, 245, 230, 0.94);
+    --tarot-deck-back-shadow: 0 10px 22px rgba(61, 43, 117, 0.24);
+
+    --tarot-card-front-bg:
+      radial-gradient(
+        circle at 50% 28%,
+        rgba(255, 253, 248, 0.95),
+        transparent 62%
+      ),
+      linear-gradient(175deg, #fffdf8 0%, #f8f0dc 56%, #f0e3c6 100%);
+    --tarot-card-front-border: #d6b45c;
+    --tarot-card-front-shadow:
+      0 12px 28px rgba(88, 61, 181, 0.14), 0 4px 12px rgba(196, 154, 58, 0.18);
+    --tarot-card-emblem-bg: linear-gradient(160deg, #573db0 0%, #37256e 100%);
+
+    --tarot-center-pill-1-bg: rgba(255, 255, 255, 0.95);
+    --tarot-center-pill-1-border: #cbb7ec;
+    --tarot-center-pill-1-text: #4c32a3;
+    --tarot-center-pill-2-bg: rgba(254, 243, 235, 0.96);
+    --tarot-center-pill-2-border: #e5b396;
+    --tarot-center-pill-2-text: #9c3f1d;
+
+    --tarot-theme-btn-bg: rgba(255, 255, 255, 0.88);
+    --tarot-theme-btn-border: #d9c9f0;
+    --tarot-theme-btn-text: #3d2a78;
+    --tarot-scrollbar: rgba(139, 92, 246, 0.32);
   }
 
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--tarot-bg-deep);
-    color: var(--tarot-cream);
-  }
-
-  body {
-    font-family: 'Noto Sans Thai', ui-sans-serif, system-ui, sans-serif;
-    background:
+  /* ==========================================================================
+     Dark Mode: Midnight Mystic (Original Dark Purple + Midnight Blue + Gold)
+     ========================================================================== */
+  :root.dark {
+    --tarot-page-bg: #090617;
+    --tarot-page-gradient:
       radial-gradient(
         circle at 18% 12%,
         rgba(124, 58, 237, 0.22),
@@ -36,8 +175,162 @@
         transparent 50%
       ),
       linear-gradient(160deg, #090617 0%, #130c2b 48%, #0b132b 100%);
+    --tarot-hero-glow: rgba(109, 40, 217, 0.18);
+
+    --tarot-text: #f5efe0;
+    --tarot-text-strong: #f7e5b0;
+    --tarot-text-muted: #c9bda6;
+    --tarot-text-soft: #b3a792;
+    --tarot-label: #d4af37;
+    --tarot-gold: #d4af37;
+    --tarot-gold-soft: #f0d78c;
+    --tarot-hero-title-gradient: linear-gradient(
+      90deg,
+      #f7e5b0 0%,
+      #d4af37 50%,
+      #f7e5b0 100%
+    );
+
+    --tarot-panel-bg: linear-gradient(
+      145deg,
+      rgba(26, 18, 56, 0.86) 0%,
+      rgba(15, 20, 46, 0.88) 100%
+    );
+    --tarot-panel-border: rgba(212, 175, 55, 0.26);
+    --tarot-panel-shadow:
+      0 18px 45px rgba(4, 2, 14, 0.55), inset 0 1px 0 rgba(240, 215, 140, 0.12);
+    --tarot-divider: rgba(212, 175, 55, 0.2);
+
+    --tarot-surface-soft: rgba(14, 10, 35, 0.7);
+    --tarot-surface-soft-border: rgba(212, 175, 55, 0.18);
+    --tarot-surface-card: rgba(14, 10, 36, 0.8);
+    --tarot-surface-card-border: rgba(212, 175, 55, 0.22);
+    --tarot-placeholder-bg: rgba(18, 13, 42, 0.6);
+    --tarot-placeholder-border: rgba(212, 175, 55, 0.32);
+
+    --tarot-option-bg: rgba(16, 11, 38, 0.72);
+    --tarot-option-hover-bg: rgba(25, 17, 58, 0.85);
+    --tarot-option-border: rgba(212, 175, 55, 0.2);
+    --tarot-option-hover-border: rgba(212, 175, 55, 0.5);
+    --tarot-option-text: #f7e5b0;
+    --tarot-option-sub: #c9bda6;
+
+    --tarot-option-active-bg: rgba(36, 22, 80, 0.92);
+    --tarot-option-active-border: #d4af37;
+    --tarot-option-active-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
+    --tarot-option-active-text: #f7e5b0;
+    --tarot-option-active-sub: #e2d7c2;
+
+    --tarot-btn-bg: linear-gradient(
+      135deg,
+      #c69c2c 0%,
+      #e6c667 52%,
+      #b88b1e 100%
+    );
+    --tarot-btn-text: #160e29;
+    --tarot-btn-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    --tarot-btn-shadow-hover: 0 12px 30px rgba(212, 175, 55, 0.4);
+
+    --tarot-input-bg: rgba(12, 8, 32, 0.85);
+    --tarot-input-border: rgba(212, 175, 55, 0.3);
+    --tarot-input-text: #f5efe0;
+    --tarot-input-placeholder: #8e8270;
+
+    --tarot-switch-off-bg: #1b1438;
+    --tarot-switch-off-border: rgba(212, 175, 55, 0.25);
+    --tarot-switch-on-bg: rgba(212, 175, 55, 0.35);
+    --tarot-switch-on-border: #d4af37;
+    --tarot-switch-thumb-off: #9f937e;
+    --tarot-switch-thumb-on: #f7e5b0;
+
+    --tarot-badge-bg: rgba(26, 17, 58, 0.78);
+    --tarot-badge-border: rgba(212, 175, 55, 0.42);
+    --tarot-badge-text: #f0d78c;
+
+    --tarot-status-pending-bg: rgba(35, 21, 75, 0.85);
+    --tarot-status-pending-border: rgba(212, 175, 55, 0.5);
+    --tarot-status-pending-text: #f7e5b0;
+
+    --tarot-status-done-bg: rgba(6, 78, 59, 0.6);
+    --tarot-status-done-border: rgba(52, 211, 153, 0.45);
+    --tarot-status-done-text: #a7f3d0;
+
+    --tarot-orient-upright-bg: rgba(6, 78, 59, 0.5);
+    --tarot-orient-upright-border: rgba(52, 211, 153, 0.35);
+    --tarot-orient-upright-text: #a7f3d0;
+    --tarot-orient-reversed-bg: rgba(120, 53, 15, 0.58);
+    --tarot-orient-reversed-border: rgba(251, 191, 36, 0.45);
+    --tarot-orient-reversed-text: #fde68a;
+
+    --tarot-keyword-bg: rgba(27, 19, 61, 0.82);
+    --tarot-keyword-border: rgba(212, 175, 55, 0.26);
+    --tarot-keyword-text: #f0d78c;
+
+    --tarot-advice-bg: linear-gradient(
+      90deg,
+      rgba(38, 24, 76, 0.78) 0%,
+      rgba(22, 26, 60, 0.78) 100%
+    );
+    --tarot-advice-border: rgba(212, 175, 55, 0.35);
+    --tarot-advice-label: #f0d78c;
+    --tarot-advice-text: #f5efe0;
+
+    --tarot-deck-back-bg:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(212, 175, 55, 0.16) 0%,
+        transparent 58%
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(212, 175, 55, 0.04) 0px,
+        rgba(212, 175, 55, 0.04) 2px,
+        transparent 2px,
+        transparent 10px
+      ),
+      linear-gradient(160deg, #1b1140 0%, #100b26 52%, #131c3d 100%);
+    --tarot-deck-back-trim: rgba(243, 230, 204, 0.85);
+    --tarot-deck-back-shadow: 0 10px 24px rgba(4, 2, 14, 0.7);
+
+    --tarot-card-front-bg:
+      radial-gradient(
+        circle at 50% 28%,
+        rgba(255, 252, 242, 0.92),
+        transparent 62%
+      ),
+      linear-gradient(175deg, #fbf5e6 0%, #f4ead2 54%, #ebdcbe 100%);
+    --tarot-card-front-border: #e6cc86;
+    --tarot-card-front-shadow:
+      0 0 26px rgba(240, 215, 140, 0.22), 0 14px 32px rgba(6, 3, 18, 0.72);
+    --tarot-card-emblem-bg: linear-gradient(180deg, #23164a 0%, #13193b 100%);
+
+    --tarot-center-pill-1-bg: rgba(18, 11, 42, 0.95);
+    --tarot-center-pill-1-border: rgba(212, 175, 55, 0.55);
+    --tarot-center-pill-1-text: #f0d78c;
+    --tarot-center-pill-2-bg: rgba(36, 19, 59, 0.95);
+    --tarot-center-pill-2-border: rgba(252, 211, 77, 0.5);
+    --tarot-center-pill-2-text: #fde68a;
+
+    --tarot-theme-btn-bg: rgba(26, 17, 58, 0.85);
+    --tarot-theme-btn-border: rgba(212, 175, 55, 0.45);
+    --tarot-theme-btn-text: #f7e5b0;
+    --tarot-scrollbar: rgba(212, 175, 55, 0.35);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--tarot-page-bg);
+    color: var(--tarot-text);
+  }
+
+  body {
+    font-family: 'Noto Sans Thai', ui-sans-serif, system-ui, sans-serif;
+    background: var(--tarot-page-gradient);
     min-height: 100vh;
-    color: var(--tarot-cream);
+    color: var(--tarot-text);
+    transition:
+      background-color 0.3s ease,
+      color 0.25s ease;
   }
 }
 
@@ -46,23 +339,28 @@
     font-family: 'Cinzel', 'Noto Sans Thai', Georgia, serif;
   }
 
+  .hero-title-gradient {
+    background-image: var(--tarot-hero-title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .mystic-panel {
-    background: linear-gradient(
-      145deg,
-      rgba(26, 18, 56, 0.86) 0%,
-      rgba(15, 20, 46, 0.88) 100%
-    );
-    border: 1px solid rgba(212, 175, 55, 0.26);
-    box-shadow:
-      0 18px 45px rgba(4, 2, 14, 0.55),
-      inset 0 1px 0 rgba(240, 215, 140, 0.12);
-    backdrop-filter: blur(12px);
+    background: var(--tarot-panel-bg);
+    border: 1px solid var(--tarot-panel-border);
+    box-shadow: var(--tarot-panel-shadow);
+    backdrop-filter: blur(14px);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .gold-btn {
-    background: linear-gradient(135deg, #c69c2c 0%, #e6c667 52%, #b88b1e 100%);
-    color: #160e29;
-    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    background: var(--tarot-btn-bg);
+    color: var(--tarot-btn-text);
+    box-shadow: var(--tarot-btn-shadow);
     transition:
       transform 0.2s ease,
       box-shadow 0.2s ease,
@@ -72,7 +370,7 @@
   .gold-btn:hover:not(:disabled) {
     filter: brightness(1.06);
     transform: translateY(-1px);
-    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+    box-shadow: var(--tarot-btn-shadow-hover);
   }
 
   .gold-btn:active:not(:disabled) {
@@ -82,6 +380,46 @@
   .gold-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  .option-card {
+    background: var(--tarot-option-bg);
+    border: 1px solid var(--tarot-option-border);
+    color: var(--tarot-option-text);
+    transition: all 0.22s ease;
+  }
+
+  .option-card:hover {
+    background: var(--tarot-option-hover-bg);
+    border-color: var(--tarot-option-hover-border);
+  }
+
+  .option-card--active {
+    background: var(--tarot-option-active-bg);
+    border: 1px solid var(--tarot-option-active-border);
+    box-shadow: var(--tarot-option-active-shadow);
+    color: var(--tarot-option-active-text);
+  }
+
+  .option-card--active:hover {
+    background: var(--tarot-option-active-bg);
+    border-color: var(--tarot-option-active-border);
+  }
+
+  .tarot-input {
+    background: var(--tarot-input-bg);
+    border: 1px solid var(--tarot-input-border);
+    color: var(--tarot-input-text);
+  }
+
+  .tarot-input::placeholder {
+    color: var(--tarot-input-placeholder);
+  }
+
+  .tarot-input:focus {
+    border-color: var(--tarot-gold);
+    box-shadow: 0 0 0 3px rgba(196, 154, 58, 0.22);
+    outline: none;
   }
 
   /* 3D Tarot Card Flip */
@@ -115,35 +453,20 @@
   }
 
   .tarot-card-back-pattern {
-    background:
-      radial-gradient(
-        circle at 50% 50%,
-        rgba(212, 175, 55, 0.16) 0%,
-        transparent 58%
-      ),
-      repeating-linear-gradient(
-        45deg,
-        rgba(212, 175, 55, 0.04) 0px,
-        rgba(212, 175, 55, 0.04) 2px,
-        transparent 2px,
-        transparent 10px
-      ),
-      linear-gradient(160deg, #1b1140 0%, #100b26 52%, #131c3d 100%);
+    background: var(--tarot-deck-back-bg);
+    border: 2px solid var(--tarot-deck-back-trim);
+    box-shadow: var(--tarot-deck-back-shadow);
   }
 
   .tarot-card-front-surface {
-    background:
-      radial-gradient(
-        circle at 50% 28%,
-        rgba(255, 252, 242, 0.92),
-        transparent 62%
-      ),
-      linear-gradient(175deg, #fbf5e6 0%, #f4ead2 54%, #ebdcbe 100%);
+    background: var(--tarot-card-front-bg);
+    border: 2px solid var(--tarot-card-front-border);
+    box-shadow: var(--tarot-card-front-shadow);
   }
 
   .tarot-deck-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+    scrollbar-color: var(--tarot-scrollbar) transparent;
   }
 
   .tarot-deck-scroll::-webkit-scrollbar {
@@ -155,7 +478,7 @@
   }
 
   .tarot-deck-scroll::-webkit-scrollbar-thumb {
-    background-color: rgba(212, 175, 55, 0.35);
+    background-color: var(--tarot-scrollbar);
     border-radius: 9999px;
   }
 }

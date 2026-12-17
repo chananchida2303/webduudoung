@@ -45,19 +45,24 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
   >
     <!-- Header & Copy CTA -->
     <div
-      class="flex flex-col gap-4 border-b border-[#d4af37]/20 pb-6 lg:flex-row lg:items-center lg:justify-between"
+      class="flex flex-col gap-4 border-b border-[var(--tarot-divider)] pb-6 lg:flex-row lg:items-center lg:justify-between"
     >
       <div>
         <p
-          class="font-tarot-serif text-xs uppercase tracking-[0.26em] text-[#d4af37]"
+          class="font-tarot-serif text-xs uppercase tracking-[0.26em] text-[var(--tarot-label)]"
         >
           Tarot Interpretation
         </p>
-        <h2 class="mt-1 text-2xl font-bold text-[#f5efe0]">
+        <h2 class="mt-1 text-2xl font-bold text-[var(--tarot-text)]">
           คำทำนายตามตำแหน่งไพ่
         </h2>
-        <p v-if="question.trim()" class="mt-2 text-sm text-[#e9dfc8]">
-          <span class="text-[#d4af37]">คำถามในใจ:</span>
+        <p
+          v-if="question.trim()"
+          class="mt-2 text-sm text-[var(--tarot-text-muted)]"
+        >
+          <span class="font-semibold text-[var(--tarot-label)]"
+            >คำถามในใจ:</span
+          >
           “{{ question.trim() }}”
         </p>
       </div>
@@ -88,11 +93,11 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
             v-if="copyStatus !== 'idle' && copyMessage"
             role="status"
             data-copy-toast
-            class="rounded-xl px-3.5 py-2 text-xs font-medium"
-            :class="
+            class="rounded-xl border px-3.5 py-2 text-xs font-medium"
+            :style="
               copyStatus === 'copied'
-                ? 'border border-emerald-400/40 bg-emerald-950/75 text-emerald-200'
-                : 'border border-rose-400/40 bg-rose-950/75 text-rose-200'
+                ? 'background: var(--tarot-status-done-bg); border-color: var(--tarot-status-done-border); color: var(--tarot-status-done-text);'
+                : 'background: var(--tarot-orient-reversed-bg); border-color: var(--tarot-orient-reversed-border); color: var(--tarot-orient-reversed-text);'
             "
           >
             {{ copyMessage }}
@@ -103,9 +108,9 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
 
     <!-- Category Switcher Bar -->
     <div
-      class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#d4af37]/15 bg-[#0e0a23]/65 px-4 py-3"
+      class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] px-4 py-3"
     >
-      <span class="text-xs font-medium text-[#c9bda6]">
+      <span class="text-xs font-medium text-[var(--tarot-text-muted)]">
         สลับมุมมองคำทำนาย:
       </span>
       <div class="flex flex-wrap gap-2">
@@ -113,12 +118,8 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
           v-for="cat in categories"
           :key="cat.id"
           type="button"
-          class="cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all"
-          :class="
-            category === cat.id
-              ? 'border border-[#d4af37] bg-[#d4af37]/20 text-[#f7e5b0] shadow-[0_0_16px_rgba(212,175,55,0.2)]'
-              : 'border border-[#d4af37]/20 bg-transparent text-[#c9bda6] hover:border-[#d4af37]/45 hover:text-[#f5efe0]'
-          "
+          class="cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+          :class="category === cat.id ? 'option-card--active' : 'option-card'"
           @click="emit('update:category', cat.id)"
         >
           {{ cat.label }}
@@ -129,7 +130,7 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
     <!-- Incomplete Reminder -->
     <p
       v-if="!isComplete"
-      class="mt-4 rounded-xl border border-[#d4af37]/25 bg-[#1b123d]/60 px-4 py-2.5 text-xs text-[#f0d78c]"
+      class="mt-4 rounded-xl border border-[var(--tarot-status-pending-border)] bg-[var(--tarot-status-pending-bg)] px-4 py-2.5 text-xs font-medium text-[var(--tarot-status-pending-text)]"
     >
       กำลังแสดงคำทำนายของไพ่ที่เปิดแล้ว สามารถเลือกไพ่เพิ่มเติมให้ครบ
       {{ spread.cardCount }} ใบเพื่อดูคำทำนายฉบับสมบูรณ์
@@ -141,11 +142,11 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
         v-for="drawn in drawnCards"
         :id="`reading-position-${drawn.position.index}`"
         :key="`${drawn.position.index}-${drawn.card.id}`"
-        class="rounded-2xl border bg-[#0e0a24]/80 p-5 transition-all duration-300"
+        class="rounded-2xl border bg-[var(--tarot-surface-card)] p-5 transition-all duration-300"
         :class="
           highlightedPosition === drawn.position.index
-            ? 'border-[#d4af37] shadow-[0_0_28px_rgba(212,175,55,0.24)]'
-            : 'border-[#d4af37]/22'
+            ? 'border-[var(--tarot-gold)] shadow-[0_0_24px_rgba(212,175,55,0.24)]'
+            : 'border-[var(--tarot-surface-card-border)]'
         "
       >
         <div class="flex flex-col gap-5 sm:flex-row">
@@ -163,17 +164,17 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span
-                class="inline-flex items-center rounded-full border border-[#d4af37]/45 bg-[#d4af37]/15 px-3 py-0.5 text-xs font-semibold text-[#f0d78c]"
+                class="inline-flex items-center rounded-full border border-[var(--tarot-badge-border)] bg-[var(--tarot-badge-bg)] px-3 py-0.5 text-xs font-semibold text-[var(--tarot-badge-text)]"
               >
                 ตำแหน่งที่ {{ drawn.position.index }} •
                 {{ drawn.position.title }}
               </span>
               <span
-                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                :class="
+                class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+                :style="
                   drawn.isReversed
-                    ? 'border border-amber-400/45 bg-amber-950/60 text-amber-200'
-                    : 'border border-emerald-400/35 bg-emerald-950/50 text-emerald-200'
+                    ? 'background: var(--tarot-orient-reversed-bg); border-color: var(--tarot-orient-reversed-border); color: var(--tarot-orient-reversed-text);'
+                    : 'background: var(--tarot-orient-upright-bg); border-color: var(--tarot-orient-upright-border); color: var(--tarot-orient-upright-text);'
                 "
               >
                 {{
@@ -184,16 +185,18 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
               </span>
             </div>
 
-            <h3 class="mt-2.5 text-xl font-bold text-[#f7e5b0]">
+            <h3
+              class="mt-2.5 text-xl font-bold text-[var(--tarot-text-strong)]"
+            >
               {{ drawn.card.name_th }}
               <span
-                class="ml-1 font-tarot-serif text-sm font-normal text-[#c9bda6]"
+                class="ml-1 font-tarot-serif text-sm font-normal text-[var(--tarot-text-muted)]"
               >
                 ({{ drawn.card.name_en }})
               </span>
             </h3>
 
-            <p class="mt-1 text-xs text-[#c9bda6]/85">
+            <p class="mt-1 text-xs text-[var(--tarot-text-soft)]">
               {{ drawn.position.description }}
             </p>
 
@@ -202,7 +205,7 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
               <span
                 v-for="keyword in getMeaning(drawn).keywords"
                 :key="keyword"
-                class="rounded-md border border-[#d4af37]/25 bg-[#1b133d]/80 px-2.5 py-1 text-xs text-[#f0d78c]"
+                class="rounded-md border border-[var(--tarot-keyword-border)] bg-[var(--tarot-keyword-bg)] px-2.5 py-1 text-xs font-medium text-[var(--tarot-keyword-text)]"
               >
                 #{{ keyword }}
               </span>
@@ -210,25 +213,30 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
 
             <!-- Selected Category Reading -->
             <div class="mt-4">
-              <p class="text-xs font-semibold tracking-wide text-[#d4af37]">
+              <p
+                class="text-xs font-bold tracking-wide text-[var(--tarot-label)]"
+              >
                 คำทำนายด้าน{{ activeCategoryLabel(category) }}
               </p>
-              <p class="mt-1.5 leading-relaxed text-[#f5efe0]/95">
+              <p class="mt-1.5 leading-relaxed text-[var(--tarot-text)]">
                 {{ getCategoryReading(drawn) }}
               </p>
             </div>
 
             <!-- Fortune Teller Advice Box -->
             <div
-              class="mt-4 rounded-xl border border-[#d4af37]/35 bg-gradient-to-r from-[#26184c]/75 to-[#161a3c]/75 p-4"
+              class="mt-4 rounded-xl border border-[var(--tarot-advice-border)] p-4"
+              style="background: var(--tarot-advice-bg)"
             >
               <p
-                class="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#f0d78c]"
+                class="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[var(--tarot-advice-label)]"
               >
                 <span>✦</span>
                 <span>คำแนะนำจากหมอดู</span>
               </p>
-              <p class="mt-1.5 text-sm leading-relaxed text-[#f5efe0]">
+              <p
+                class="mt-1.5 text-sm leading-relaxed text-[var(--tarot-advice-text)]"
+              >
                 {{ getMeaning(drawn).advice }}
               </p>
             </div>

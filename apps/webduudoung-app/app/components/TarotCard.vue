@@ -149,7 +149,7 @@ const handleClick = () => {
   <button
     type="button"
     :disabled="disabled || !interactive"
-    class="tarot-perspective group relative block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0818] rounded-2xl transition-transform duration-300"
+    class="tarot-perspective group relative block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tarot-gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--tarot-page-bg)] rounded-2xl transition-transform duration-300"
     :class="[
       sizeClass,
       interactive && !disabled
@@ -164,9 +164,9 @@ const handleClick = () => {
       :class="{ 'is-flipped': isVisuallyFlipped }"
       :data-flipped="isVisuallyFlipped ? 'true' : 'false'"
     >
-      <!-- Card Back (Dark Purple + Gold Pattern + Thin Cream Outer Trim) -->
+      <!-- Card Back (Dark Purple / Dusky Lavender + Gold Pattern + Thin Cream Outer Trim) -->
       <div
-        class="tarot-card-face tarot-card-back tarot-card-back-pattern border-2 border-[#f3e6cc]/85 p-1.5 shadow-[0_10px_24px_rgba(4,2,14,0.7)]"
+        class="tarot-card-face tarot-card-back tarot-card-back-pattern p-1.5"
       >
         <div
           class="relative flex h-full w-full flex-col items-center justify-center rounded-[0.55rem] border border-[#d4af37]/60 bg-[#120b2c]/55"
@@ -224,7 +224,7 @@ const handleClick = () => {
       <!-- Card Front (Antique Cream / Ivory Parchment + Gold Frame + Deep Indigo Ink) -->
       <div
         data-card-front="cream"
-        class="tarot-card-face tarot-card-front tarot-card-front-surface border-2 border-[#e6cc86] shadow-[0_0_26px_rgba(240,215,140,0.22),0_14px_32px_rgba(6,3,18,0.72)]"
+        class="tarot-card-face tarot-card-front tarot-card-front-surface"
       >
         <div
           v-if="card"
@@ -261,7 +261,8 @@ const handleClick = () => {
 
             <div class="my-auto flex flex-col items-center px-1">
               <div
-                class="mb-2 flex items-center justify-center rounded-full border border-[#b99335]/70 bg-gradient-to-b from-[#23164a] to-[#13193b] shadow-[0_4px_12px_rgba(28,20,56,0.22)]"
+                class="mb-2 flex items-center justify-center rounded-full border border-[#b99335]/70 shadow-[0_4px_12px_rgba(28,20,56,0.2)]"
+                style="background: var(--tarot-card-emblem-bg)"
                 :class="
                   size === 'xs'
                     ? 'h-8 w-8'

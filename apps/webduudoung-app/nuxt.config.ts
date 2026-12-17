@@ -22,6 +22,12 @@ export default defineNuxtConfig({
             'เว็บไซต์ดูดวงไพ่ยิปซีแบบ Interactive รองรับการเปิดไพ่ 1 ใบ, 3 ใบ และ Celtic Cross 10 ใบ พร้อมคำทำนายจากคลังไพ่มาตรฐาน',
         },
       ],
+      script: [
+        {
+          innerHTML:
+            "(function(){try{var t=localStorage.getItem('webduudoung-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}else{document.documentElement.dataset.theme='light';}}catch(e){}})();",
+        },
+      ],
     },
   },
   devServer: {

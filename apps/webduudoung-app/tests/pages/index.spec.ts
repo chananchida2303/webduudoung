@@ -39,5 +39,17 @@ describe('IndexPage', () => {
     expect(wrapper.text()).toContain('คำแนะนำจากหมอดู');
     expect(wrapper.text()).toContain('วันนี้ควรโฟกัสเรื่องอะไร');
     expect(wrapper.find('[data-copy-button]').exists()).toBe(true);
+
+    // Theme toggle switches from Lavender Mist (light) to Dark Mode and back
+    const themeToggle = wrapper.find('[data-theme-toggle]');
+    expect(themeToggle.exists()).toBe(true);
+    expect(themeToggle.text()).toContain('Dark Mode');
+
+    await themeToggle.trigger('click');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(themeToggle.text()).toContain('Lavender Mode');
+
+    await themeToggle.trigger('click');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 });
