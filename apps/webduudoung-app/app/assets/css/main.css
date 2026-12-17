@@ -1,7 +1,205 @@
 @import 'tailwindcss';
 
 @layer base {
+  :root {
+    --tarot-bg-deep: #090617;
+    --tarot-bg-midnight: #120c29;
+    --tarot-bg-indigo: #0d1530;
+    --tarot-gold: #d4af37;
+    --tarot-gold-soft: #f0d78c;
+    --tarot-cream: #f5efe0;
+    --tarot-cream-muted: #c9bda6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--tarot-bg-deep);
+    color: var(--tarot-cream);
+  }
+
   body {
     font-family: 'Noto Sans Thai', ui-sans-serif, system-ui, sans-serif;
+    background:
+      radial-gradient(
+        circle at 18% 12%,
+        rgba(124, 58, 237, 0.22),
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 82% 18%,
+        rgba(212, 175, 55, 0.14),
+        transparent 38%
+      ),
+      radial-gradient(
+        circle at 50% 90%,
+        rgba(30, 58, 138, 0.28),
+        transparent 50%
+      ),
+      linear-gradient(160deg, #090617 0%, #130c2b 48%, #0b132b 100%);
+    min-height: 100vh;
+    color: var(--tarot-cream);
   }
+}
+
+@layer components {
+  .font-tarot-serif {
+    font-family: 'Cinzel', 'Noto Sans Thai', Georgia, serif;
+  }
+
+  .mystic-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(26, 18, 56, 0.86) 0%,
+      rgba(15, 20, 46, 0.88) 100%
+    );
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    box-shadow:
+      0 18px 45px rgba(4, 2, 14, 0.55),
+      inset 0 1px 0 rgba(240, 215, 140, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .gold-btn {
+    background: linear-gradient(135deg, #c69c2c 0%, #e6c667 52%, #b88b1e 100%);
+    color: #160e29;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+  }
+
+  .gold-btn:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+  }
+
+  .gold-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .gold-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* 3D Tarot Card Flip */
+  .tarot-perspective {
+    perspective: 1100px;
+  }
+
+  .tarot-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tarot-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .tarot-card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 0.9rem;
+    overflow: hidden;
+  }
+
+  .tarot-card-front {
+    transform: rotateY(180deg);
+  }
+
+  .tarot-card-back-pattern {
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(212, 175, 55, 0.16) 0%,
+        transparent 58%
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(212, 175, 55, 0.04) 0px,
+        rgba(212, 175, 55, 0.04) 2px,
+        transparent 2px,
+        transparent 10px
+      ),
+      linear-gradient(160deg, #1b1140 0%, #100b26 52%, #131c3d 100%);
+  }
+
+  .tarot-card-front-surface {
+    background:
+      radial-gradient(
+        circle at 50% 24%,
+        rgba(212, 175, 55, 0.16),
+        transparent 56%
+      ),
+      linear-gradient(175deg, #211548 0%, #130f2d 58%, #0e1633 100%);
+  }
+}
+
+/* Deck shuffle & reveal transitions */
+.deck-shuffle-move {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deck-shuffle-enter-active,
+.deck-shuffle-leave-active {
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s ease;
+}
+
+.deck-shuffle-enter-from,
+.deck-shuffle-leave-to {
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+}
+
+.reading-fade-move,
+.reading-fade-enter-active,
+.reading-fade-leave-active {
+  transition:
+    opacity 0.38s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reading-fade-enter-from,
+.reading-fade-leave-to {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.toast-fade-enter-active,
+.toast-fade-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.toast-fade-enter-from,
+.toast-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@keyframes mystic-shuffle-pulse {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-6px) rotate(-2.5deg);
+  }
+  70% {
+    transform: translateY(-3px) rotate(2.5deg);
+  }
+}
+
+.animate-shuffle-card {
+  animation: mystic-shuffle-pulse 0.36s ease-in-out;
 }

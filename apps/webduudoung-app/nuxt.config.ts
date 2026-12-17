@@ -8,11 +8,19 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
-      title: 'WebDuuDoung',
+      htmlAttrs: {
+        lang: 'th',
+      },
+      title: 'ดูดวงไพ่ยิปซีออนไลน์',
       titleTemplate: '%s | WebDuuDoung',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+          name: 'description',
+          content:
+            'เว็บไซต์ดูดวงไพ่ยิปซีแบบ Interactive รองรับการเปิดไพ่ 1 ใบ, 3 ใบ และ Celtic Cross 10 ใบ พร้อมคำทำนายจากคลังไพ่มาตรฐาน',
+        },
       ],
     },
   },
@@ -21,7 +29,10 @@ export default defineNuxtConfig({
     port: 4200,
   },
   nitro: {
-    preset: 'bun',
+    ...(process.env.NITRO_PRESET ? { preset: process.env.NITRO_PRESET } : {}),
+    prerender: {
+      routes: ['/'],
+    },
     externals: {
       inline: [
         // Nitro 2 must bundle Nuxt's renderer on Windows to resolve its virtual manifest.
@@ -55,7 +66,8 @@ export default defineNuxtConfig({
   },
   googleFonts: {
     families: {
-      'Noto Sans Thai': [400, 500, 700],
+      'Noto Sans Thai': [400, 500, 600, 700],
+      Cinzel: [500, 600, 700],
     },
     display: 'swap',
     download: true,

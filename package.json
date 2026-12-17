@@ -10,6 +10,7 @@
     "nx:daemon:start": "node tools/scripts/run-nx-with-daemon.mjs daemon --start",
     "dev": "node tools/scripts/run-nx-with-daemon.mjs daemon --start && node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:serve --outputStyle=stream",
     "build": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:build",
+    "generate": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:generate",
     "preview": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:preview",
     "lint": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:lint",
     "test": "node tools/scripts/run-nx-with-daemon.mjs run @webduudoung/webduudoung-app:test",

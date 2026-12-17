@@ -28,6 +28,17 @@
           "nuxi:prepare"
         ]
       },
+      "generate": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "dependsOn": [
+          "nuxi:prepare"
+        ],
+        "options": {
+          "command": "nuxt generate",
+          "cwd": "apps/webduudoung-app"
+        }
+      },
       "build-static": {
         "cache": false
       },
