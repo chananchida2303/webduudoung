@@ -8,13 +8,13 @@ import type { DrawnTarotCard, TarotCardData } from '~/types/tarot';
 const cards = tarotDataJson as TarotCardData[];
 
 describe('SpreadBoard', () => {
-  it('renders authentic Celtic Cross with card 2 rotated 90 deg, hover z-index, and staff 10 -> 7', async () => {
+  it('renders 10-card spread in the exact 4x4 grid layout matching reference diagram', () => {
     const spread = SPREAD_MAP['celtic-cross'];
     const drawnCards: DrawnTarotCard[] = spread.positions.map(
       (position, idx) => ({
         card: cards[idx]!,
         position,
-        isReversed: idx % 3 === 0,
+        isReversed: false,
         isFlipped: true,
       }),
     );
@@ -26,24 +26,28 @@ describe('SpreadBoard', () => {
       },
     });
 
-    // Desktop Celtic Cross exists alongside mobile numbered grid
+    // Desktop 4x4 grid exists alongside mobile numbered grid
     expect(wrapper.find('[data-celtic-desktop]').exists()).toBe(true);
     expect(wrapper.find('[data-celtic-mobile]').exists()).toBe(true);
 
-    // Card 2 crosses Card 1 with rotate-90
-    const card2Container = wrapper.find('[data-celtic-card="2"]');
-    expect(card2Container.find('.rotate-90').exists()).toBe(true);
+    const expectedGrid: Record<number, { row: string; col: string }> = {
+      1: { row: '3', col: '2' },
+      2: { row: '3', col: '1' },
+      3: { row: '2', col: '2' },
+      4: { row: '3', col: '3' },
+      5: { row: '4', col: '2' },
+      6: { row: '2', col: '1' },
+      7: { row: '4', col: '4' },
+      8: { row: '3', col: '4' },
+      9: { row: '2', col: '4' },
+      10: { row: '1', col: '4' },
+    };
 
-    // Hovering Card 1 lifts Card 1 to z-30
-    const card1Container = wrapper.find('[data-celtic-card="1"]');
-    await card1Container.trigger('mouseenter');
-    expect(card1Container.classes()).toContain('z-30');
-    expect(card2Container.classes()).toContain('z-10');
-
-    // Right staff is ordered 10 (top) down to 7 (bottom)
-    const staffOrder = wrapper
-      .findAll('[data-staff-position]')
-      .map((el) => Number(el.attributes('data-staff-position')));
-    expect(staffOrder).toEqual([10, 9, 8, 7]);
+    for (const [cardNum, pos] of Object.entries(expectedGrid)) {
+      const cell = wrapper.find(`[data-celtic-card="${cardNum}"]`);
+      expect(cell.exists()).toBe(true);
+      expect(cell.attributes('data-grid-row')).toBe(pos.row);
+      expect(cell.attributes('data-grid-col')).toBe(pos.col);
+    }
   });
 });

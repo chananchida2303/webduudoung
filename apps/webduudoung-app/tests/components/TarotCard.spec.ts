@@ -19,20 +19,17 @@ describe('TarotCard', () => {
     expect(wrapper.text()).toContain('01');
   });
 
-  it('renders flipped front face with fallback design and 180deg rotation when reversed', () => {
+  it('renders flipped front face with cream fallback design', () => {
     const wrapper = mount(TarotCard, {
       props: {
         card: sampleCard,
         revealed: true,
-        isReversed: true,
       },
     });
 
     expect(wrapper.find('[data-flipped="true"]').exists()).toBe(true);
-    const reversedInner = wrapper.find('[data-reversed="true"]');
-    expect(reversedInner.exists()).toBe(true);
-    expect(reversedInner.classes()).toContain('rotate-180');
+    expect(wrapper.find('[data-card-front="cream"]').exists()).toBe(true);
     expect(wrapper.text()).toContain(sampleCard.name_en);
-    expect(wrapper.text()).toContain('กลับหัว');
+    expect(wrapper.text()).toContain(sampleCard.name_th);
   });
 });

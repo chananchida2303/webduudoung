@@ -14,7 +14,6 @@ export interface UseTarotOptions {
   cards?: TarotCardData[];
   initialSpreadId?: SpreadId;
   randomFn?: () => number;
-  reversedProbability?: number;
   shuffleDurationMs?: number;
   deferInitialShuffle?: boolean;
 }
@@ -61,11 +60,8 @@ export function formatReadingSummary(params: {
   lines.push('ไพ่ที่เปิดได้:');
 
   for (const drawn of params.drawnCards) {
-    const orientationLabel = drawn.isReversed
-      ? 'กลับหัว (Reversed)'
-      : 'ตั้งตรง (Upright)';
     lines.push(
-      `${drawn.position.index}. [${drawn.position.title}] — ${drawn.card.name_th} (${drawn.card.name_en}) • ${orientationLabel}`,
+      `${drawn.position.index}. [${drawn.position.title}] — ${drawn.card.name_th} (${drawn.card.name_en})`,
     );
   }
 
@@ -101,7 +97,6 @@ async function writeToClipboard(text: string): Promise<boolean> {
 export function useTarot(options: UseTarotOptions = {}) {
   const allCards = options.cards ?? (tarotDataJson as TarotCardData[]);
   const randomFn = options.randomFn ?? Math.random;
-  const reversedProbability = options.reversedProbability ?? 0.3;
   const shuffleDurationMs = options.shuffleDurationMs ?? 380;
 
   const selectedSpreadId = ref<SpreadId>(
@@ -109,7 +104,6 @@ export function useTarot(options: UseTarotOptions = {}) {
   );
   const question = ref('');
   const selectedCategory = ref<ReadingCategory>('general');
-  const allowReversed = ref(true);
 
   const deck = ref<DeckSlot[]>([]);
   const drawnCards = ref<DrawnTarotCard[]>([]);
@@ -204,14 +198,11 @@ export function useTarot(options: UseTarotOptions = {}) {
     }
 
     slot.isPicked = true;
-    const isReversed = allowReversed.value
-      ? randomFn() < reversedProbability
-      : false;
 
     const drawn: DrawnTarotCard = {
       card: slot.card,
       position: nextPosition,
-      isReversed,
+      isReversed: false,
       isFlipped: true,
     };
 
@@ -292,7 +283,6 @@ export function useTarot(options: UseTarotOptions = {}) {
     currentSpread,
     question,
     selectedCategory,
-    allowReversed,
     deck,
     drawnCards,
     isShuffling,

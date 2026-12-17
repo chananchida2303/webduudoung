@@ -20,7 +20,6 @@ const {
   currentSpread,
   question,
   selectedCategory,
-  allowReversed,
   deck,
   drawnCards,
   isShuffling,
@@ -211,55 +210,20 @@ const handleSelectPosition = (positionIndex: number) => {
               </div>
             </div>
 
-            <!-- Reversed Toggle + Shuffle Action -->
+            <!-- Shuffle Action -->
             <div
               class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] px-4 py-3"
             >
-              <label
-                for="allow-reversed-toggle"
-                class="flex cursor-pointer items-center gap-3 select-none"
-              >
-                <button
-                  id="allow-reversed-toggle"
-                  type="button"
-                  role="switch"
-                  :aria-checked="allowReversed"
-                  data-reversed-toggle
-                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors"
-                  :style="
-                    allowReversed
-                      ? 'background: var(--tarot-switch-on-bg); border-color: var(--tarot-switch-on-border);'
-                      : 'background: var(--tarot-switch-off-bg); border-color: var(--tarot-switch-off-border);'
-                  "
-                  @click="allowReversed = !allowReversed"
+              <div>
+                <span
+                  class="block text-sm font-semibold text-[var(--tarot-text)]"
                 >
-                  <span
-                    class="inline-block h-4 w-4 rounded-full transition-transform"
-                    :class="allowReversed ? 'translate-x-5' : 'translate-x-1'"
-                    :style="
-                      allowReversed
-                        ? 'background: var(--tarot-switch-thumb-on);'
-                        : 'background: var(--tarot-switch-thumb-off);'
-                    "
-                  />
-                </button>
-                <span>
-                  <span
-                    class="block text-sm font-semibold text-[var(--tarot-text)]"
-                  >
-                    ไพ่กลับหัว (Reversed)
-                  </span>
-                  <span
-                    class="block text-[11px] text-[var(--tarot-text-muted)]"
-                  >
-                    {{
-                      allowReversed
-                        ? 'เปิดใช้งาน (สุ่มโอกาส 30%)'
-                        : 'ปิดใช้งาน (ตั้งตรงทุกใบ)'
-                    }}
-                  </span>
+                  สับไพ่อีกครั้ง
                 </span>
-              </label>
+                <span class="block text-[11px] text-[var(--tarot-text-muted)]">
+                  ล้างกระดานและสับสำรับใหม่
+                </span>
+              </div>
 
               <button
                 type="button"
@@ -289,24 +253,6 @@ const handleSelectPosition = (positionIndex: number) => {
                 <span>{{ isShuffling ? 'กำลังสับไพ่...' : 'สับไพ่ใหม่' }}</span>
               </button>
             </div>
-          </div>
-
-          <!-- Question Input -->
-          <div class="lg:col-span-12">
-            <label
-              for="tarot-question"
-              class="block text-xs font-bold tracking-wider text-[var(--tarot-label)] uppercase"
-            >
-              3. คำถามในใจของคุณ (ไม่บังคับ — เก็บไว้แสดงและแนบตอนคัดลอกผล)
-            </label>
-            <input
-              id="tarot-question"
-              v-model="question"
-              type="text"
-              maxlength="200"
-              placeholder="เช่น ช่วง 3 เดือนนี้การงานของฉันจะมีทิศทางเป็นอย่างไร?"
-              class="tarot-input mt-2 w-full rounded-xl px-4 py-3 text-sm transition"
-            />
           </div>
         </div>
       </section>

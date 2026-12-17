@@ -337,19 +337,6 @@ const handleClick = () => {
             </p>
           </div>
         </div>
-
-        <!-- Orientation Corner Indicator (always upright for legibility) -->
-        <span
-          v-if="card && size !== 'xs'"
-          class="pointer-events-none absolute top-1.5 right-1.5 z-20 rounded-full px-2 py-0.5 text-[9px] font-semibold shadow-sm"
-          :class="
-            isReversed
-              ? 'border border-rose-400/70 bg-[#5c1d2e] text-[#fde2e7]'
-              : 'border border-[#b99335]/70 bg-[#1e1440] text-[#f7e5b0]'
-          "
-        >
-          {{ isReversed ? 'กลับหัว' : 'ตั้งตรง' }}
-        </span>
       </div>
     </div>
   </button>

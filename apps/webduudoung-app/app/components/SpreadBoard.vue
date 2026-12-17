@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import TarotCard from '~/components/TarotCard.vue';
 import type {
   DrawnTarotCard,
@@ -16,8 +16,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   'select-position': [positionIndex: number];
 }>();
-
-const hoveredCenterCard = ref<1 | 2 | null>(null);
 
 const drawnByPosition = computed(() => {
   const map = new Map<number, DrawnTarotCard>();
@@ -41,8 +39,33 @@ const getDrawn = (index: number): DrawnTarotCard | undefined =>
 const getPosition = (index: number): SpreadPosition | undefined =>
   positionByIndex.value.get(index);
 
-// Celtic Cross right-hand staff ordered from top (10) down to bottom (7)
-const celticStaffOrder = [10, 9, 8, 7] as const;
+// 10-card desktop layout matching the 4x4 reference diagram:
+// Row 1: [   ] [   ] [   ] [10]
+// Row 2: [ 6 ] [ 3 ] [   ] [ 9]
+// Row 3: [ 2 ] [ 1 ] [ 4 ] [ 8]
+// Row 4: [   ] [ 5 ] [   ] [ 7]
+const celticDesktopCells: Array<{
+  posIndex: number;
+  row: number;
+  col: number;
+  gridClass: string;
+}> = [
+  {
+    posIndex: 10,
+    row: 1,
+    col: 4,
+    gridClass: 'col-start-4 row-start-1 lg:ml-6',
+  },
+  { posIndex: 6, row: 2, col: 1, gridClass: 'col-start-1 row-start-2' },
+  { posIndex: 3, row: 2, col: 2, gridClass: 'col-start-2 row-start-2' },
+  { posIndex: 9, row: 2, col: 4, gridClass: 'col-start-4 row-start-2 lg:ml-6' },
+  { posIndex: 2, row: 3, col: 1, gridClass: 'col-start-1 row-start-3' },
+  { posIndex: 1, row: 3, col: 2, gridClass: 'col-start-2 row-start-3' },
+  { posIndex: 4, row: 3, col: 3, gridClass: 'col-start-3 row-start-3' },
+  { posIndex: 8, row: 3, col: 4, gridClass: 'col-start-4 row-start-3 lg:ml-6' },
+  { posIndex: 5, row: 4, col: 2, gridClass: 'col-start-2 row-start-4' },
+  { posIndex: 7, row: 4, col: 4, gridClass: 'col-start-4 row-start-4 lg:ml-6' },
+];
 
 const handleCardSelect = (index: number) => {
   if (getDrawn(index)) {
@@ -114,8 +137,7 @@ const handleCardSelect = (index: number) => {
           {{ getDrawn(1)!.card.name_th }}
         </p>
         <p class="text-xs text-[var(--tarot-text-muted)]">
-          {{ getDrawn(1)!.card.name_en }} •
-          {{ getDrawn(1)!.isReversed ? 'กลับหัว' : 'ตั้งตรง' }}
+          {{ getDrawn(1)!.card.name_en }}
         </p>
       </div>
 
@@ -174,7 +196,7 @@ const handleCardSelect = (index: number) => {
             {{ getDrawn(pos.index)!.card.name_th }}
           </p>
           <p class="text-xs text-[var(--tarot-text-muted)]">
-            {{ getDrawn(pos.index)!.isReversed ? 'กลับหัว' : 'ตั้งตรง' }}
+            {{ getDrawn(pos.index)!.card.name_en }}
           </p>
         </div>
 
@@ -192,276 +214,54 @@ const handleCardSelect = (index: number) => {
 
     <!-- 10-Card Celtic Cross -->
     <div v-else data-layout="celtic-cross">
-      <!-- Desktop Authentic Celtic Cross -->
+      <!-- Desktop 4x4 Layout matching reference diagram -->
       <div
         data-celtic-desktop
-        class="hidden lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(220px,0.45fr)] lg:items-center lg:gap-8"
+        class="hidden rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] p-6 lg:block"
       >
-        <!-- Left Cross (Cards 1-6) -->
         <div
-          class="relative rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] p-6"
+          class="mx-auto grid max-w-4xl grid-cols-4 grid-rows-4 place-items-center gap-x-5 gap-y-5"
         >
-          <div class="grid grid-cols-3 grid-rows-3 place-items-center gap-6">
-            <!-- Row 1, Col 2: Card 3 (Goals / Crown) -->
-            <div class="col-start-2 row-start-1 flex flex-col items-center">
-              <span
-                class="mb-2 text-xs font-semibold text-[var(--tarot-label)]"
-              >
-                3. {{ getPosition(3)?.shortTitle }}
-              </span>
-              <TarotCard
-                v-if="getDrawn(3)"
-                :card="getDrawn(3)!.card"
-                :revealed="true"
-                :is-reversed="getDrawn(3)!.isReversed"
-                :animate-reveal="true"
-                :interactive="true"
-                size="sm"
-                @select="handleCardSelect(3)"
-              />
-              <div
-                v-else
-                class="flex h-52 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)]"
-              >
-                <span
-                  class="font-tarot-serif text-lg text-[var(--tarot-gold)]/70"
-                  >3</span
-                >
-                <span class="mt-1">เป้าหมาย</span>
-              </div>
-            </div>
-
-            <!-- Row 2, Col 1: Card 5 (Past) -->
-            <div class="col-start-1 row-start-2 flex flex-col items-center">
-              <span
-                class="mb-2 text-xs font-semibold text-[var(--tarot-label)]"
-              >
-                5. {{ getPosition(5)?.shortTitle }}
-              </span>
-              <TarotCard
-                v-if="getDrawn(5)"
-                :card="getDrawn(5)!.card"
-                :revealed="true"
-                :is-reversed="getDrawn(5)!.isReversed"
-                :animate-reveal="true"
-                :interactive="true"
-                size="sm"
-                @select="handleCardSelect(5)"
-              />
-              <div
-                v-else
-                class="flex h-52 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)]"
-              >
-                <span
-                  class="font-tarot-serif text-lg text-[var(--tarot-gold)]/70"
-                  >5</span
-                >
-                <span class="mt-1">อดีต</span>
-              </div>
-            </div>
-
-            <!-- Row 2, Col 2: Center Cross (Card 1 + Card 2 rotated 90 deg) -->
-            <div
-              class="col-start-2 row-start-2 flex flex-col items-center justify-center"
-            >
-              <div
-                class="relative flex h-60 w-56 items-center justify-center"
-                data-celtic-center
-              >
-                <!-- Card 1: Present Situation -->
-                <div
-                  data-celtic-card="1"
-                  class="relative transition-all duration-300"
-                  :class="
-                    hoveredCenterCard === 1
-                      ? 'z-30 scale-105 drop-shadow-[0_0_24px_rgba(212,175,55,0.45)]'
-                      : 'z-10'
-                  "
-                  @mouseenter="hoveredCenterCard = 1"
-                  @mouseleave="hoveredCenterCard = null"
-                  @focusin="hoveredCenterCard = 1"
-                  @focusout="hoveredCenterCard = null"
-                >
-                  <TarotCard
-                    v-if="getDrawn(1)"
-                    :card="getDrawn(1)!.card"
-                    :revealed="true"
-                    :is-reversed="getDrawn(1)!.isReversed"
-                    :animate-reveal="true"
-                    :interactive="true"
-                    size="sm"
-                    @select="handleCardSelect(1)"
-                  />
-                  <div
-                    v-else
-                    class="flex h-52 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)]"
-                  >
-                    <span
-                      class="font-tarot-serif text-lg text-[var(--tarot-gold)]/75"
-                      >1</span
-                    >
-                    <span class="mt-1">ปัจจุบัน</span>
-                  </div>
-                  <span
-                    class="pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--tarot-center-pill-1-border)] bg-[var(--tarot-center-pill-1-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--tarot-center-pill-1-text)]"
-                  >
-                    1. ปัจจุบัน
-                  </span>
-                </div>
-
-                <!-- Card 2: Crossing / Obstacle (Rotated 90 deg) -->
-                <div
-                  data-celtic-card="2"
-                  class="absolute inset-0 flex items-center justify-center transition-all duration-300"
-                  :class="
-                    hoveredCenterCard === 1
-                      ? 'z-10 opacity-65'
-                      : hoveredCenterCard === 2
-                        ? 'z-30 scale-105 drop-shadow-[0_0_24px_rgba(212,175,55,0.45)]'
-                        : 'z-20'
-                  "
-                >
-                  <div
-                    class="relative rotate-90 transition-transform duration-300"
-                    @mouseenter="hoveredCenterCard = 2"
-                    @mouseleave="hoveredCenterCard = null"
-                    @focusin="hoveredCenterCard = 2"
-                    @focusout="hoveredCenterCard = null"
-                  >
-                    <TarotCard
-                      v-if="getDrawn(2)"
-                      :card="getDrawn(2)!.card"
-                      :revealed="true"
-                      :is-reversed="getDrawn(2)!.isReversed"
-                      :animate-reveal="true"
-                      :interactive="true"
-                      size="sm"
-                      @select="handleCardSelect(2)"
-                    />
-                    <div
-                      v-else
-                      class="flex h-52 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)]"
-                    >
-                      <span
-                        class="font-tarot-serif text-lg text-[var(--tarot-gold)]/75"
-                        >2</span
-                      >
-                      <span class="mt-1">อุปสรรค</span>
-                    </div>
-                  </div>
-                  <span
-                    class="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--tarot-center-pill-2-border)] bg-[var(--tarot-center-pill-2-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--tarot-center-pill-2-text)]"
-                  >
-                    2. อุปสรรค/สิ่งที่พาดผ่าน
-                  </span>
-                </div>
-              </div>
-              <p class="mt-3 text-[11px] text-[var(--tarot-text-muted)]">
-                ชี้เมาส์ที่ใบที่ 1 หรือ 2 เพื่อยกไพ่ขึ้นมาดูแบบไม่บังกัน
-              </p>
-            </div>
-
-            <!-- Row 2, Col 3: Card 6 (Near Future) -->
-            <div class="col-start-3 row-start-2 flex flex-col items-center">
-              <span
-                class="mb-2 text-xs font-semibold text-[var(--tarot-label)]"
-              >
-                6. {{ getPosition(6)?.shortTitle }}
-              </span>
-              <TarotCard
-                v-if="getDrawn(6)"
-                :card="getDrawn(6)!.card"
-                :revealed="true"
-                :is-reversed="getDrawn(6)!.isReversed"
-                :animate-reveal="true"
-                :interactive="true"
-                size="sm"
-                @select="handleCardSelect(6)"
-              />
-              <div
-                v-else
-                class="flex h-52 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)]"
-              >
-                <span
-                  class="font-tarot-serif text-lg text-[var(--tarot-gold)]/70"
-                  >6</span
-                >
-                <span class="mt-1">อนาคตอันใกล้</span>
-              </div>
-            </div>
-
-            <!-- Row 3, Col 2: Card 4 (Foundation) -->
-            <div class="col-start-2 row-start-3 flex flex-col items-center">
-              <span
-                class="mb-2 text-xs font-semibold text-[var(--tarot-label)]"
-              >
-                4. {{ getPosition(4)?.shortTitle }}
-              </span>
-              <TarotCard
-                v-if="getDrawn(4)"
-                :card="getDrawn(4)!.card"
-                :revealed="true"
-                :is-reversed="getDrawn(4)!.isReversed"
-                :animate-reveal="true"
-                :interactive="true"
-                size="sm"
-                @select="handleCardSelect(4)"
-              />
-              <div
-                v-else
-                class="flex h-52 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)]"
-              >
-                <span
-                  class="font-tarot-serif text-lg text-[var(--tarot-gold)]/70"
-                  >4</span
-                >
-                <span class="mt-1">รากฐาน</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Staff Column (Cards 7-10 stacked bottom -> top: 10, 9, 8, 7) -->
-        <div
-          data-celtic-staff
-          class="flex flex-col items-center justify-between gap-4 rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] px-4 py-5"
-        >
-          <p
-            class="text-[11px] font-medium tracking-wider text-[var(--tarot-label)]"
-          >
-            แถวสรุป (7 ล่าง → 10 บน)
-          </p>
           <div
-            v-for="posIndex in celticStaffOrder"
-            :key="posIndex"
-            :data-staff-position="posIndex"
+            v-for="cell in celticDesktopCells"
+            :key="cell.posIndex"
+            :data-celtic-card="cell.posIndex"
+            :data-grid-row="cell.row"
+            :data-grid-col="cell.col"
             class="flex flex-col items-center"
+            :class="cell.gridClass"
           >
             <span
-              class="mb-1.5 text-xs font-semibold text-[var(--tarot-label)]"
+              class="mb-1.5 text-center text-xs font-semibold text-[var(--tarot-label)]"
             >
-              {{ posIndex }}. {{ getPosition(posIndex)?.shortTitle }}
+              {{ cell.posIndex }}. {{ getPosition(cell.posIndex)?.shortTitle }}
             </span>
-            <TarotCard
-              v-if="getDrawn(posIndex)"
-              :card="getDrawn(posIndex)!.card"
-              :revealed="true"
-              :is-reversed="getDrawn(posIndex)!.isReversed"
-              :animate-reveal="true"
-              :interactive="true"
-              size="sm"
-              @select="handleCardSelect(posIndex)"
-            />
+
+            <div
+              v-if="getDrawn(cell.posIndex)"
+              class="flex flex-col items-center"
+              @click="handleCardSelect(cell.posIndex)"
+            >
+              <TarotCard
+                :card="getDrawn(cell.posIndex)!.card"
+                :revealed="true"
+                :is-reversed="false"
+                :animate-reveal="true"
+                :interactive="true"
+                size="sm"
+              />
+            </div>
+
             <div
               v-else
-              class="flex h-44 w-28 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] text-xs text-[var(--tarot-text-muted)] sm:h-52 sm:w-32"
+              class="flex h-44 w-28 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] px-2 text-center text-xs text-[var(--tarot-text-muted)] sm:h-52 sm:w-32"
             >
               <span
                 class="font-tarot-serif text-lg text-[var(--tarot-gold)]/70"
-                >{{ posIndex }}</span
+                >{{ cell.posIndex }}</span
               >
-              <span class="mt-1 px-2 text-center">{{
-                getPosition(posIndex)?.shortTitle
+              <span class="mt-1">{{
+                getPosition(cell.posIndex)?.shortTitle
               }}</span>
             </div>
           </div>
@@ -508,7 +308,7 @@ const handleCardSelect = (index: number) => {
               {{ getDrawn(pos.index)!.card.name_th }}
             </p>
             <p class="text-[11px] text-[var(--tarot-text-muted)]">
-              {{ getDrawn(pos.index)!.isReversed ? 'กลับหัว' : 'ตั้งตรง' }}
+              {{ getDrawn(pos.index)!.card.name_en }}
             </p>
           </div>
 

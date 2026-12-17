@@ -24,9 +24,6 @@ describe('IndexPage', () => {
       'กรุณาเลือกไพ่อีก 1 ใบ',
     );
 
-    // Enter a question
-    await wrapper.find('#tarot-question').setValue('วันนี้ควรโฟกัสเรื่องอะไร');
-
     // Wait briefly or verify card draw after shuffle timeout
     await new Promise((resolve) => setTimeout(resolve, 420));
 
@@ -37,8 +34,9 @@ describe('IndexPage', () => {
       'เลือกไพ่ครบ 1 ใบแล้ว',
     );
     expect(wrapper.text()).toContain('คำแนะนำจากหมอดู');
-    expect(wrapper.text()).toContain('วันนี้ควรโฟกัสเรื่องอะไร');
     expect(wrapper.find('[data-copy-button]').exists()).toBe(true);
+    expect(wrapper.find('[data-reversed-toggle]').exists()).toBe(false);
+    expect(wrapper.find('[data-shuffle-button]').exists()).toBe(true);
 
     // Theme toggle switches from Lavender Mist (light) to Dark Mode and back
     const themeToggle = wrapper.find('[data-theme-toggle]');

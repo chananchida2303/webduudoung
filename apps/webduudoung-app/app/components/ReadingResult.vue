@@ -25,8 +25,7 @@ const emit = defineEmits<{
   copy: [];
 }>();
 
-const getMeaning = (drawn: DrawnTarotCard): TarotMeaning =>
-  drawn.isReversed ? drawn.card.reversed : drawn.card.upright;
+const getMeaning = (drawn: DrawnTarotCard): TarotMeaning => drawn.card.upright;
 
 const getCategoryReading = (drawn: DrawnTarotCard): string => {
   const meaning = getMeaning(drawn);
@@ -168,20 +167,6 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
               >
                 ตำแหน่งที่ {{ drawn.position.index }} •
                 {{ drawn.position.title }}
-              </span>
-              <span
-                class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold"
-                :style="
-                  drawn.isReversed
-                    ? 'background: var(--tarot-orient-reversed-bg); border-color: var(--tarot-orient-reversed-border); color: var(--tarot-orient-reversed-text);'
-                    : 'background: var(--tarot-orient-upright-bg); border-color: var(--tarot-orient-upright-border); color: var(--tarot-orient-upright-text);'
-                "
-              >
-                {{
-                  drawn.isReversed
-                    ? 'ไพ่กลับหัว (Reversed)'
-                    : 'ไพ่ตั้งตรง (Upright)'
-                }}
               </span>
             </div>
 

@@ -71,30 +71,14 @@ describe('useTarot', () => {
     expect(tarot.remainingCount.value).toBe(10);
   });
 
-  it('respects reversed card toggle and 30% probability', () => {
-    // randomFn = 0.1 < 0.3 => reversed when enabled
-    const tarotEnabled = useTarot({
-      initialSpreadId: 'daily',
-      randomFn: () => 0.1,
-      shuffleDurationMs: 0,
-    });
-    tarotEnabled.allowReversed.value = true;
-    const drawnReversed = tarotEnabled.pickCard(
-      tarotEnabled.deck.value[0]!.card.id,
-    );
-    expect(drawnReversed?.isReversed).toBe(true);
-
-    // Disabled => always upright even when randomFn < 0.3
-    const tarotDisabled = useTarot({
+  it('always draws cards upright without reversed cards', () => {
+    const tarot = useTarot({
       initialSpreadId: 'daily',
       randomFn: () => 0.05,
       shuffleDurationMs: 0,
     });
-    tarotDisabled.allowReversed.value = false;
-    const drawnUpright = tarotDisabled.pickCard(
-      tarotDisabled.deck.value[0]!.card.id,
-    );
-    expect(drawnUpright?.isReversed).toBe(false);
+    const drawn = tarot.pickCard(tarot.deck.value[0]!.card.id);
+    expect(drawn?.isReversed).toBe(false);
   });
 
   it('formats and copies reading summary to clipboard', async () => {
@@ -123,7 +107,7 @@ describe('useTarot', () => {
     expect(summary).toContain('1 ใบ (Daily Draw)');
     expect(summary).toContain('การงาน');
     expect(summary).toContain('งานใหม่จะราบรื่นไหม');
-    expect(summary).toContain('ตั้งตรง (Upright)');
+    expect(summary).not.toContain('กลับหัว');
 
     const ok = await tarot.copyReadingSummary();
     expect(ok).toBe(true);

@@ -83,7 +83,6 @@ export const TAROT_SPREADS: SpreadConfig[] = [
         shortTitle: 'อุปสรรค/สิ่งที่พาดผ่าน',
         description:
           'แรงต้าน ปัจจัยเร่ง หรืออิทธิพลที่เข้ามาตัดผ่านสถานการณ์หลักโดยตรง',
-        isCrossed: true,
       },
       {
         index: 3,
