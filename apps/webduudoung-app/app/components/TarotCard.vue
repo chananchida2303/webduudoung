@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useRuntimeConfig } from '#imports';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { TarotCardData } from '~/types/tarot';
 
@@ -115,6 +116,27 @@ const romanNumeral = computed(() => {
   return result;
 });
 
+const resolvedImageSrc = computed(() => {
+  const src = props.card?.image;
+  if (!src) return '';
+  if (/^https?:\/\//i.test(src) || src.startsWith('data:')) {
+    return src;
+  }
+
+  let baseURL = '/';
+  try {
+    const config = useRuntimeConfig() as
+      { app?: { baseURL?: string } } | undefined;
+    baseURL = config?.app?.baseURL || '/';
+  } catch {
+    baseURL = '/';
+  }
+
+  const normalizedBase = baseURL.endsWith('/') ? baseURL : `${baseURL}/`;
+  const normalizedSrc = src.startsWith('/') ? src.slice(1) : src;
+  return `${normalizedBase}${normalizedSrc}`;
+});
+
 const handleClick = () => {
   if (props.disabled || !props.interactive) {
     return;
@@ -211,8 +233,8 @@ const handleClick = () => {
         >
           <!-- Optional Real Image Overlay (auto-falls back to ornate typographic card if missing) -->
           <img
-            v-if="card.image && !imageFailed"
-            :src="card.image"
+            v-if="resolvedImageSrc && !imageFailed"
+            :src="resolvedImageSrc"
             :alt="`${card.name_th} (${card.name_en})`"
             class="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
             :class="imageLoaded ? 'opacity-100' : 'opacity-0'"
