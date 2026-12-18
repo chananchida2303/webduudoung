@@ -7,7 +7,6 @@ const props = withDefaults(
   defineProps<{
     card?: TarotCardData | null;
     revealed?: boolean;
-    isReversed?: boolean;
     animateReveal?: boolean;
     size?: 'xs' | 'sm' | 'md' | 'lg';
     interactive?: boolean;
@@ -18,7 +17,6 @@ const props = withDefaults(
   {
     card: null,
     revealed: false,
-    isReversed: false,
     animateReveal: false,
     size: 'md',
     interactive: false,
@@ -229,8 +227,6 @@ const handleClick = () => {
         <div
           v-if="card"
           class="relative flex h-full w-full flex-col justify-between p-2 transition-transform duration-500"
-          :class="{ 'rotate-180': isReversed }"
-          :data-reversed="isReversed ? 'true' : 'false'"
         >
           <!-- Optional Real Image Overlay (auto-falls back to ornate cream card if missing) -->
           <img

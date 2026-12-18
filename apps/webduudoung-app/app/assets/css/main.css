@@ -76,13 +76,6 @@
     --tarot-input-text: #271c47;
     --tarot-input-placeholder: #978bad;
 
-    --tarot-switch-off-bg: #dfd5ee;
-    --tarot-switch-off-border: #cbbce3;
-    --tarot-switch-on-bg: #583db5;
-    --tarot-switch-on-border: #c8a041;
-    --tarot-switch-thumb-off: #ffffff;
-    --tarot-switch-thumb-on: #ffffff;
-
     --tarot-badge-bg: #f2ecfc;
     --tarot-badge-border: #d5c4f0;
     --tarot-badge-text: #5137a8;
@@ -95,12 +88,9 @@
     --tarot-status-done-border: #a5dbbe;
     --tarot-status-done-text: #1c6943;
 
-    --tarot-orient-upright-bg: #eaf7f0;
-    --tarot-orient-upright-border: #a5dbbe;
-    --tarot-orient-upright-text: #1c6943;
-    --tarot-orient-reversed-bg: #fdf1eb;
-    --tarot-orient-reversed-border: #efc0a8;
-    --tarot-orient-reversed-text: #9c3f1d;
+    --tarot-error-bg: #fdf1eb;
+    --tarot-error-border: #efc0a8;
+    --tarot-error-text: #9c3f1d;
 
     --tarot-keyword-bg: #f4effc;
     --tarot-keyword-border: #dfd3f2;
@@ -236,13 +226,6 @@
     --tarot-input-text: #f5efe0;
     --tarot-input-placeholder: #8e8270;
 
-    --tarot-switch-off-bg: #1b1438;
-    --tarot-switch-off-border: rgba(212, 175, 55, 0.25);
-    --tarot-switch-on-bg: rgba(212, 175, 55, 0.35);
-    --tarot-switch-on-border: #d4af37;
-    --tarot-switch-thumb-off: #9f937e;
-    --tarot-switch-thumb-on: #f7e5b0;
-
     --tarot-badge-bg: rgba(26, 17, 58, 0.78);
     --tarot-badge-border: rgba(212, 175, 55, 0.42);
     --tarot-badge-text: #f0d78c;
@@ -255,12 +238,9 @@
     --tarot-status-done-border: rgba(52, 211, 153, 0.45);
     --tarot-status-done-text: #a7f3d0;
 
-    --tarot-orient-upright-bg: rgba(6, 78, 59, 0.5);
-    --tarot-orient-upright-border: rgba(52, 211, 153, 0.35);
-    --tarot-orient-upright-text: #a7f3d0;
-    --tarot-orient-reversed-bg: rgba(120, 53, 15, 0.58);
-    --tarot-orient-reversed-border: rgba(251, 191, 36, 0.45);
-    --tarot-orient-reversed-text: #fde68a;
+    --tarot-error-bg: rgba(120, 53, 15, 0.58);
+    --tarot-error-border: rgba(251, 191, 36, 0.45);
+    --tarot-error-text: #fde68a;
 
     --tarot-keyword-bg: rgba(27, 19, 61, 0.82);
     --tarot-keyword-border: rgba(212, 175, 55, 0.26);

@@ -14,7 +14,6 @@ describe('SpreadBoard', () => {
       (position, idx) => ({
         card: cards[idx]!,
         position,
-        isReversed: false,
         isFlipped: true,
       }),
     );

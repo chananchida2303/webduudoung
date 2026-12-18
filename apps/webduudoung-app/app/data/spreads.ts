@@ -20,6 +20,11 @@ export const READING_CATEGORIES: ReadingCategoryOption[] = [
     label: 'การงาน',
     description: 'หน้าที่การงาน โอกาส ความก้าวหน้า และเป้าหมาย',
   },
+  {
+    id: 'money',
+    label: 'การเงิน',
+    description: 'รายได้ รายจ่าย โชคลาภ และการวางแผนการเงิน',
+  },
 ];
 
 export const TAROT_SPREADS: SpreadConfig[] = [

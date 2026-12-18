@@ -1,6 +1,6 @@
 export type TarotArcana = 'Major' | 'Minor';
 
-export type ReadingCategory = 'general' | 'love' | 'work';
+export type ReadingCategory = 'general' | 'love' | 'work' | 'money';
 
 export type SpreadId = 'daily' | 'three-card' | 'celtic-cross';
 
@@ -9,6 +9,7 @@ export interface TarotMeaning {
   general: string;
   love: string;
   work: string;
+  money: string;
   advice: string;
 }
 
@@ -20,7 +21,6 @@ export interface TarotCardData {
   arcana: TarotArcana;
   image: string;
   upright: TarotMeaning;
-  reversed: TarotMeaning;
 }
 
 export interface SpreadPosition {
@@ -48,7 +48,6 @@ export interface DeckSlot {
 export interface DrawnTarotCard {
   card: TarotCardData;
   position: SpreadPosition;
-  isReversed: boolean;
   isFlipped: boolean;
 }
 

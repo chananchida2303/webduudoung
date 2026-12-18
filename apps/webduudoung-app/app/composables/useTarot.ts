@@ -202,7 +202,6 @@ export function useTarot(options: UseTarotOptions = {}) {
     const drawn: DrawnTarotCard = {
       card: slot.card,
       position: nextPosition,
-      isReversed: false,
       isFlipped: true,
     };
 

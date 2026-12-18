@@ -96,7 +96,7 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
             :style="
               copyStatus === 'copied'
                 ? 'background: var(--tarot-status-done-bg); border-color: var(--tarot-status-done-border); color: var(--tarot-status-done-text);'
-                : 'background: var(--tarot-orient-reversed-bg); border-color: var(--tarot-orient-reversed-border); color: var(--tarot-orient-reversed-text);'
+                : 'background: var(--tarot-error-bg); border-color: var(--tarot-error-border); color: var(--tarot-error-text);'
             "
           >
             {{ copyMessage }}
@@ -151,12 +151,7 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
         <div class="flex flex-col gap-5 sm:flex-row">
           <!-- Mini Card Preview -->
           <div class="flex shrink-0 flex-col items-center sm:items-start">
-            <TarotCard
-              :card="drawn.card"
-              :revealed="true"
-              :is-reversed="drawn.isReversed"
-              size="sm"
-            />
+            <TarotCard :card="drawn.card" :revealed="true" size="sm" />
           </div>
 
           <!-- Reading Text Content -->

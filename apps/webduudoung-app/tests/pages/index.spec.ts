@@ -35,7 +35,6 @@ describe('IndexPage', () => {
     );
     expect(wrapper.text()).toContain('คำแนะนำจากหมอดู');
     expect(wrapper.find('[data-copy-button]').exists()).toBe(true);
-    expect(wrapper.find('[data-reversed-toggle]').exists()).toBe(false);
     expect(wrapper.find('[data-shuffle-button]').exists()).toBe(true);
 
     // Theme toggle switches from Lavender Mist (light) to Dark Mode and back

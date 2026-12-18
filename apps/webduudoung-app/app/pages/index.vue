@@ -182,7 +182,7 @@ const handleSelectPosition = (positionIndex: number) => {
             </div>
           </div>
 
-          <!-- Category & Reversed Controls -->
+          <!-- Category & Shuffle Controls -->
           <div class="flex flex-col justify-between gap-5 lg:col-span-5">
             <!-- Category Selector -->
             <div>
@@ -191,7 +191,7 @@ const handleSelectPosition = (positionIndex: number) => {
               >
                 2. หมวดหมู่คำทำนาย
               </label>
-              <div class="mt-2.5 grid grid-cols-3 gap-2">
+              <div class="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <button
                   v-for="cat in categories"
                   :key="cat.id"

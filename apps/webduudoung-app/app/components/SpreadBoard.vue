@@ -126,7 +126,6 @@ const handleCardSelect = (index: number) => {
         <TarotCard
           :card="getDrawn(1)!.card"
           :revealed="true"
-          :is-reversed="getDrawn(1)!.isReversed"
           :animate-reveal="true"
           :interactive="true"
           size="lg"
@@ -187,7 +186,6 @@ const handleCardSelect = (index: number) => {
           <TarotCard
             :card="getDrawn(pos.index)!.card"
             :revealed="true"
-            :is-reversed="getDrawn(pos.index)!.isReversed"
             :animate-reveal="true"
             :interactive="true"
             size="md"
@@ -245,7 +243,6 @@ const handleCardSelect = (index: number) => {
               <TarotCard
                 :card="getDrawn(cell.posIndex)!.card"
                 :revealed="true"
-                :is-reversed="false"
                 :animate-reveal="true"
                 :interactive="true"
                 size="sm"
@@ -297,7 +294,6 @@ const handleCardSelect = (index: number) => {
             <TarotCard
               :card="getDrawn(pos.index)!.card"
               :revealed="true"
-              :is-reversed="getDrawn(pos.index)!.isReversed"
               :animate-reveal="true"
               :interactive="true"
               size="sm"

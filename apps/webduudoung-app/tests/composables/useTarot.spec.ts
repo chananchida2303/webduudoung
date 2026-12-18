@@ -18,6 +18,9 @@ describe('useTarot', () => {
     expect(cards.length).toBeGreaterThanOrEqual(12);
     const uniqueIds = new Set(cards.map((c) => c.id));
     expect(uniqueIds.size).toBe(cards.length);
+    for (const card of cards) {
+      expect(card.upright.money.trim().length).toBeGreaterThan(0);
+    }
   });
 
   it('shuffles cards without duplicates using Fisher-Yates', () => {
@@ -71,16 +74,6 @@ describe('useTarot', () => {
     expect(tarot.remainingCount.value).toBe(10);
   });
 
-  it('always draws cards upright without reversed cards', () => {
-    const tarot = useTarot({
-      initialSpreadId: 'daily',
-      randomFn: () => 0.05,
-      shuffleDurationMs: 0,
-    });
-    const drawn = tarot.pickCard(tarot.deck.value[0]!.card.id);
-    expect(drawn?.isReversed).toBe(false);
-  });
-
   it('formats and copies reading summary to clipboard', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
@@ -107,7 +100,6 @@ describe('useTarot', () => {
     expect(summary).toContain('1 ใบ (Daily Draw)');
     expect(summary).toContain('การงาน');
     expect(summary).toContain('งานใหม่จะราบรื่นไหม');
-    expect(summary).not.toContain('กลับหัว');
 
     const ok = await tarot.copyReadingSummary();
     expect(ok).toBe(true);

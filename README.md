@@ -16,9 +16,9 @@ apps/webduudoung-app/
 │   ├── types/
 │   │   └── tarot.ts               # TypeScript interfaces
 │   ├── composables/
-│   │   └── useTarot.ts            # Fisher-Yates Shuffle, โอกาสกลับหัว 30%, Clipboard Summary
+│   │   └── useTarot.ts            # Fisher-Yates Shuffle และ Clipboard Summary
 │   ├── components/
-│   │   ├── TarotCard.vue          # การ์ด 3D Flip + หมุน 180° เมื่อกลับหัว + Fallback UI
+│   │   ├── TarotCard.vue          # การ์ด 3D Flip + Fallback UI
 │   │   ├── SpreadBoard.vue        # ผังไพ่ 1 ใบ / 3 ใบ / 10 ใบ Celtic Cross (Desktop + Mobile)
 │   │   └── ReadingResult.vue      # คำทำนายตามหมวดหมู่ + คำแนะนำจากหมอดู + ปุ่มคัดลอกส่ง Line OA
 │   └── pages/
