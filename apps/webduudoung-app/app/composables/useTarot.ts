@@ -97,7 +97,7 @@ async function writeToClipboard(text: string): Promise<boolean> {
 export function useTarot(options: UseTarotOptions = {}) {
   const allCards = options.cards ?? (tarotDataJson as TarotCardData[]);
   const randomFn = options.randomFn ?? Math.random;
-  const shuffleDurationMs = options.shuffleDurationMs ?? 380;
+  const shuffleDurationMs = options.shuffleDurationMs ?? 1150;
 
   const selectedSpreadId = ref<SpreadId>(
     options.initialSpreadId ?? 'three-card',

@@ -38,10 +38,29 @@ const {
 
 const highlightedPosition = ref<number | null>(null);
 
+const getDeckSlotStyle = (slotIndex: number) => {
+  const total = deck.value.length;
+  const centerIndex = (total - 1) / 2;
+  const offset = slotIndex - centerIndex;
+  const gatherX = Math.max(-260, Math.min(260, Math.round(-offset * 38)));
+  const direction = slotIndex % 2 === 0 ? -1 : 1;
+  const splitX = direction * (44 + (slotIndex % 3) * 10);
+  const liftY = slotIndex % 2 === 0 ? -18 : -8;
+  const rotation = direction * (6 + (slotIndex % 3) * 2);
+  const delayMs = (slotIndex % 7) * 22;
+
+  return {
+    '--shuffle-gather-x': `${gatherX}px`,
+    '--shuffle-split-x': `${splitX}px`,
+    '--shuffle-lift-y': `${liftY}px`,
+    '--shuffle-rot': `${rotation}deg`,
+    '--shuffle-delay': `${delayMs}ms`,
+  };
+};
+
 onMounted(() => {
-  // Ensure every visitor gets a fresh client-side Fisher-Yates shuffle
-  // after SSR/static hydration without hydration mismatches.
-  shuffleDeck({ animate: false });
+  // Play the shuffle animation on initial load after SSR/static hydration.
+  shuffleDeck({ animate: true });
 });
 
 const handleSelectPosition = (positionIndex: number) => {
@@ -285,7 +304,13 @@ const handleSelectPosition = (positionIndex: number) => {
                 : 'background: var(--tarot-status-pending-bg); border-color: var(--tarot-status-pending-border); color: var(--tarot-status-pending-text);'
             "
           >
-            <span v-if="!isReadingComplete">
+            <span v-if="isShuffling" class="inline-flex items-center gap-2">
+              <span aria-hidden="true" class="inline-block animate-spin"
+                >✦</span
+              >
+              <span>กำลังสับไพ่และจัดเรียงสำรับ...</span>
+            </span>
+            <span v-else-if="!isReadingComplete">
               กรุณาเลือกไพ่อีก {{ remainingCount }} ใบ
             </span>
             <span v-else>
@@ -295,38 +320,58 @@ const handleSelectPosition = (positionIndex: number) => {
           </div>
         </div>
 
-        <div class="tarot-deck-scroll overflow-x-auto pb-2">
-          <TransitionGroup
-            name="deck-shuffle"
-            tag="div"
-            data-overlapping-deck
-            class="mx-auto flex w-max items-center justify-center px-6 pt-8 pb-4"
-          >
+        <div class="relative">
+          <!-- Soft Mystical Glow Pulse while Shuffling -->
+          <div
+            v-if="isShuffling"
+            aria-hidden="true"
+            class="tarot-shuffle-aura pointer-events-none absolute top-1/2 left-1/2 z-0 h-32 w-72 rounded-full blur-2xl"
+            style="
+              background: radial-gradient(
+                circle,
+                rgba(212, 175, 55, 0.36) 0%,
+                rgba(124, 58, 237, 0.24) 55%,
+                transparent 78%
+              );
+            "
+          />
+
+          <div class="tarot-deck-scroll relative z-10 overflow-x-auto pb-2">
             <div
-              v-for="slot in deck"
-              :key="`${deckVersion}-${slot.slotIndex}`"
-              class="relative -ml-10 transition-all duration-300 first:ml-0 sm:-ml-9 md:-ml-8"
-              :class="
-                slot.isPicked
-                  ? 'pointer-events-none z-0 translate-y-3 scale-90 opacity-15'
-                  : 'z-10 opacity-100 hover:z-30 hover:-translate-y-4 focus-within:z-30 focus-within:-translate-y-4'
-              "
+              data-overlapping-deck
+              :data-shuffling="isShuffling ? 'true' : 'false'"
+              class="mx-auto flex w-max items-center justify-center px-10 pt-9 pb-5"
             >
-              <TarotCard
-                :revealed="false"
-                :interactive="
-                  !slot.isPicked && !isReadingComplete && !isShuffling
-                "
-                :disabled="slot.isPicked || isReadingComplete || isShuffling"
-                :is-shuffling="isShuffling"
-                :back-label="String(slot.slotIndex + 1).padStart(2, '0')"
-                size="xs"
-                :data-deck-slot="slot.slotIndex"
-                :aria-label="`เลือกไพ่ใบที่ ${slot.slotIndex + 1} จากกอง`"
-                @select="pickCard(slot.card.id)"
-              />
+              <div
+                v-for="slot in deck"
+                :key="`${deckVersion}-${slot.slotIndex}`"
+                :style="getDeckSlotStyle(slot.slotIndex)"
+                class="relative -ml-10 transition-all duration-300 first:ml-0 sm:-ml-9 md:-ml-8"
+                :class="[
+                  isShuffling ? 'tarot-deck-slot--shuffling' : '',
+                  slot.isPicked
+                    ? 'pointer-events-none z-0 translate-y-3 scale-90 opacity-15'
+                    : isShuffling
+                      ? 'pointer-events-none z-10 opacity-100'
+                      : 'z-10 opacity-100 hover:z-30 hover:-translate-y-4 focus-within:z-30 focus-within:-translate-y-4',
+                ]"
+              >
+                <TarotCard
+                  :revealed="false"
+                  :interactive="
+                    !slot.isPicked && !isReadingComplete && !isShuffling
+                  "
+                  :disabled="slot.isPicked || isReadingComplete || isShuffling"
+                  :is-shuffling="isShuffling"
+                  :back-label="String(slot.slotIndex + 1).padStart(2, '0')"
+                  size="xs"
+                  :data-deck-slot="slot.slotIndex"
+                  :aria-label="`เลือกไพ่ใบที่ ${slot.slotIndex + 1} จากกอง`"
+                  @select="pickCard(slot.card.id)"
+                />
+              </div>
             </div>
-          </TransitionGroup>
+          </div>
         </div>
 
         <p
