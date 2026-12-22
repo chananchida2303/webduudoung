@@ -27,9 +27,20 @@ const emit = defineEmits<{
 
 const getMeaning = (drawn: DrawnTarotCard): TarotMeaning => drawn.card.upright;
 
+const isCautionPosition = (drawn: DrawnTarotCard): boolean =>
+  props.spread.id === 'three-card' && drawn.position.index === 2;
+
+const isGuidancePosition = (drawn: DrawnTarotCard): boolean =>
+  props.spread.id === 'three-card' && drawn.position.index === 3;
+
 const getCategoryReading = (drawn: DrawnTarotCard): string => {
-  const meaning = getMeaning(drawn);
-  return meaning[props.category];
+  if (isCautionPosition(drawn)) {
+    return drawn.card.caution[props.category];
+  }
+  if (isGuidancePosition(drawn)) {
+    return drawn.card.guidance[props.category];
+  }
+  return getMeaning(drawn)[props.category];
 };
 
 const activeCategoryLabel = (categoryId: ReadingCategory): string =>
@@ -191,8 +202,8 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
               </span>
             </div>
 
-            <!-- Selected Category Reading -->
-            <div class="mt-4">
+            <!-- Selected Category Reading (uses caution[category] for 3-card position 2) -->
+            <div class="mt-4" data-category-reading>
               <p
                 class="text-xs font-bold tracking-wide text-[var(--tarot-label)]"
               >
@@ -205,6 +216,7 @@ const activeCategoryLabel = (categoryId: ReadingCategory): string =>
 
             <!-- Fortune Teller Advice Box -->
             <div
+              data-advice-box
               class="mt-4 rounded-xl border border-[var(--tarot-advice-border)] p-4"
               style="background: var(--tarot-advice-bg)"
             >

@@ -20,6 +20,14 @@ describe('useTarot', () => {
     expect(uniqueIds.size).toBe(cards.length);
     for (const card of cards) {
       expect(card.upright.money.trim().length).toBeGreaterThan(0);
+      expect(card.caution.general.trim().length).toBeGreaterThan(0);
+      expect(card.caution.love.trim().length).toBeGreaterThan(0);
+      expect(card.caution.work.trim().length).toBeGreaterThan(0);
+      expect(card.caution.money.trim().length).toBeGreaterThan(0);
+      expect(card.guidance.general.trim().length).toBeGreaterThan(0);
+      expect(card.guidance.love.trim().length).toBeGreaterThan(0);
+      expect(card.guidance.work.trim().length).toBeGreaterThan(0);
+      expect(card.guidance.money.trim().length).toBeGreaterThan(0);
     }
   });
 

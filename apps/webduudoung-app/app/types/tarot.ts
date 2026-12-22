@@ -13,6 +13,16 @@ export interface TarotMeaning {
   advice: string;
 }
 
+export interface TarotCategoryTexts {
+  general: string;
+  love: string;
+  work: string;
+  money: string;
+}
+
+export type TarotCaution = TarotCategoryTexts;
+export type TarotGuidance = TarotCategoryTexts;
+
 export interface TarotCardData {
   id: string;
   number: number;
@@ -21,6 +31,8 @@ export interface TarotCardData {
   arcana: TarotArcana;
   image: string;
   upright: TarotMeaning;
+  caution: TarotCaution;
+  guidance: TarotGuidance;
 }
 
 export interface SpreadPosition {

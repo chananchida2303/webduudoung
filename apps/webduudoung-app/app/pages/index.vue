@@ -77,7 +77,7 @@ const handleSelectPosition = (positionIndex: number) => {
     <!-- Decorative Celestial Glow -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[32rem] w-[52rem] -translate-x-1/2 rounded-full blur-3xl"
+      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-128 w-208 -translate-x-1/2 rounded-full blur-3xl"
       style="background: var(--tarot-hero-glow)"
     />
 
@@ -93,7 +93,7 @@ const handleSelectPosition = (positionIndex: number) => {
               ? 'สลับเป็นโหมดสว่าง (Lavender Mist)'
               : 'สลับเป็นโหมดมืด (Midnight Mystic)'
           "
-          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--tarot-theme-btn-border)] bg-[var(--tarot-theme-btn-bg)] px-4 py-2 text-xs font-semibold text-[var(--tarot-theme-btn-text)] shadow-sm backdrop-blur-md transition-all hover:scale-[1.02] hover:border-[var(--tarot-gold)]"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-(--tarot-theme-btn-border) bg-(--tarot-theme-btn-bg) px-4 py-2 text-xs font-semibold text-(--tarot-theme-btn-text) shadow-sm backdrop-blur-md transition-all hover:scale-[1.02] hover:border-(--tarot-gold)"
           @click="toggleTheme"
         >
           <svg
@@ -133,7 +133,7 @@ const handleSelectPosition = (positionIndex: number) => {
       <!-- Hero Header -->
       <header class="text-center">
         <div
-          class="inline-flex items-center gap-2 rounded-full border border-[var(--tarot-badge-border)] bg-[var(--tarot-badge-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--tarot-badge-text)]"
+          class="inline-flex items-center gap-2 rounded-full border border-(--tarot-badge-border) bg-(--tarot-badge-bg) px-4 py-1.5 text-xs font-semibold text-(--tarot-badge-text)"
         >
           <span>✦</span>
           <span class="font-tarot-serif tracking-[0.2em] uppercase"
@@ -147,7 +147,7 @@ const handleSelectPosition = (positionIndex: number) => {
           ดูดวงไพ่ยิปซีออนไลน์
         </h1>
         <p
-          class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--tarot-text-muted)] sm:text-base"
+          class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-(--tarot-text-muted) sm:text-base"
         >
           ตั้งจิตอธิษฐานให้สงบ เลือกรูปแบบการเปิดไพ่ แล้วหยิบไพ่ด้วยมือคุณเอง
           คำทำนายดึงตรงจากคลังความหมายไพ่ยิปซีมาตรฐาน (คลังปัจจุบัน
@@ -164,7 +164,7 @@ const handleSelectPosition = (positionIndex: number) => {
           <!-- Spread Selector -->
           <div class="lg:col-span-7">
             <label
-              class="block text-xs font-bold tracking-wider text-[var(--tarot-label)] uppercase"
+              class="block text-xs font-bold tracking-wider text-(--tarot-label) uppercase"
             >
               1. เลือกรูปแบบการเปิดไพ่ (Spread)
             </label>
@@ -206,7 +206,7 @@ const handleSelectPosition = (positionIndex: number) => {
             <!-- Category Selector -->
             <div>
               <label
-                class="block text-xs font-bold tracking-wider text-[var(--tarot-label)] uppercase"
+                class="block text-xs font-bold tracking-wider text-(--tarot-label) uppercase"
               >
                 2. หมวดหมู่คำทำนาย
               </label>
@@ -231,15 +231,13 @@ const handleSelectPosition = (positionIndex: number) => {
 
             <!-- Shuffle Action -->
             <div
-              class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] px-4 py-3"
+              class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-(--tarot-surface-soft-border) bg-(--tarot-surface-soft) px-4 py-3"
             >
               <div>
-                <span
-                  class="block text-sm font-semibold text-[var(--tarot-text)]"
-                >
+                <span class="block text-sm font-semibold text-(--tarot-text)">
                   สับไพ่อีกครั้ง
                 </span>
-                <span class="block text-[11px] text-[var(--tarot-text-muted)]">
+                <span class="block text-[11px] text-(--tarot-text-muted)">
                   ล้างกระดานและสับสำรับใหม่
                 </span>
               </div>
@@ -286,11 +284,11 @@ const handleSelectPosition = (positionIndex: number) => {
         >
           <div>
             <p
-              class="font-tarot-serif text-xs uppercase tracking-[0.26em] text-[var(--tarot-label)]"
+              class="font-tarot-serif text-xs uppercase tracking-[0.26em] text-(--tarot-label)"
             >
               Choose Your Cards
             </p>
-            <h2 class="mt-1 text-xl font-bold text-[var(--tarot-text)]">
+            <h2 class="mt-1 text-xl font-bold text-(--tarot-text)">
               เลือกไพ่จากสำรับ
             </h2>
           </div>
@@ -376,7 +374,7 @@ const handleSelectPosition = (positionIndex: number) => {
 
         <p
           v-if="!hasDrawnAny"
-          class="mt-5 text-center text-xs text-[var(--tarot-text-muted)]"
+          class="mt-5 text-center text-xs text-(--tarot-text-muted)"
         >
           สูดหายใจลึกๆ นึกถึงคำถาม แล้วคลิกเลือกไพ่ใบที่ดึงดูดสายตาคุณทีละใบ
         </p>
