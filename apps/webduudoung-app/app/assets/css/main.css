@@ -444,6 +444,21 @@
     box-shadow: var(--tarot-card-front-shadow);
   }
 
+  .tarot-tiered-deck {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    row-gap: 0.9rem;
+    justify-items: center;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .tarot-tiered-deck {
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+      row-gap: 1.25rem;
+    }
+  }
+
   .tarot-deck-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--tarot-scrollbar) transparent;
@@ -513,32 +528,44 @@
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
   22% {
-    transform: translate3d(var(--shuffle-gather-x, 0px), -4px, 0) rotate(0deg)
-      scale(0.95);
+    transform: translate3d(
+        var(--shuffle-gather-x, 0px),
+        var(--shuffle-gather-y, -4px),
+        0
+      )
+      rotate(0deg) scale(0.95);
   }
   42% {
     transform: translate3d(
         calc(var(--shuffle-gather-x, 0px) + var(--shuffle-split-x, 36px)),
-        var(--shuffle-lift-y, -14px),
+        calc(var(--shuffle-gather-y, 0px) + var(--shuffle-lift-y, -14px)),
         0
       )
       rotate(var(--shuffle-rot, 7deg)) scale(1.03);
   }
   58% {
-    transform: translate3d(var(--shuffle-gather-x, 0px), -2px, 0)
+    transform: translate3d(
+        var(--shuffle-gather-x, 0px),
+        calc(var(--shuffle-gather-y, 0px) - 2px),
+        0
+      )
       rotate(calc(var(--shuffle-rot, 7deg) * -0.4)) scale(0.97);
   }
   74% {
     transform: translate3d(
         calc(var(--shuffle-gather-x, 0px) - var(--shuffle-split-x, 36px) * 0.7),
-        var(--shuffle-lift-y, -14px),
+        calc(var(--shuffle-gather-y, 0px) + var(--shuffle-lift-y, -14px)),
         0
       )
       rotate(calc(var(--shuffle-rot, 7deg) * -0.8)) scale(1.03);
   }
   86% {
-    transform: translate3d(var(--shuffle-gather-x, 0px), 0, 0) rotate(0deg)
-      scale(0.97);
+    transform: translate3d(
+        var(--shuffle-gather-x, 0px),
+        var(--shuffle-gather-y, 0px),
+        0
+      )
+      rotate(0deg) scale(0.97);
   }
   100% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);

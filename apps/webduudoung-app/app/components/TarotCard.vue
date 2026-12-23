@@ -8,7 +8,7 @@ const props = withDefaults(
     card?: TarotCardData | null;
     revealed?: boolean;
     animateReveal?: boolean;
-    size?: 'xs' | 'sm' | 'md' | 'lg';
+    size?: 'deck' | 'xs' | 'sm' | 'md' | 'lg';
     interactive?: boolean;
     disabled?: boolean;
     backLabel?: string;
@@ -80,6 +80,8 @@ onBeforeUnmount(() => {
 
 const sizeClass = computed(() => {
   switch (props.size) {
+    case 'deck':
+      return 'w-11 h-17 sm:w-13 sm:h-20 lg:w-15 lg:h-23';
     case 'xs':
       return 'w-20 h-32';
     case 'sm':
@@ -92,9 +94,16 @@ const sizeClass = computed(() => {
   }
 });
 
-const romanNumeral = computed(() => {
+const cardHeaderLabel = computed(() => {
   if (!props.card) return '';
   const num = props.card.number;
+  if (props.card.arcana === 'Minor') {
+    if (num === 1) return 'ACE';
+    if (num === 11) return 'PAGE';
+    if (num === 12) return 'KNIGHT';
+    if (num === 13) return 'QUEEN';
+    if (num === 14) return 'KING';
+  }
   if (num === 0) return '0';
   const numerals: Array<[number, string]> = [
     [10, 'X'],
@@ -112,6 +121,18 @@ const romanNumeral = computed(() => {
     }
   }
   return result;
+});
+
+const cardFooterLabel = computed(() => {
+  if (!props.card) return '';
+  if (props.card.arcana === 'Minor') {
+    const suit = props.card.id.split('-')[0];
+    if (suit) {
+      const suitName = suit.charAt(0).toUpperCase() + suit.slice(1);
+      return `${suitName} • Minor`;
+    }
+  }
+  return `${props.card.arcana} Arcana`;
 });
 
 const resolvedImageSrc = computed(() => {
@@ -164,32 +185,41 @@ const handleClick = () => {
     >
       <!-- Card Back (Dark Purple / Dusky Lavender + Gold Pattern + Thin Cream Outer Trim) -->
       <div
-        class="tarot-card-face tarot-card-back tarot-card-back-pattern p-1.5"
+        class="tarot-card-face tarot-card-back tarot-card-back-pattern"
+        :class="size === 'deck' ? 'p-0.5 sm:p-1' : 'p-1.5'"
       >
         <div
-          class="relative flex h-full w-full flex-col items-center justify-center rounded-[0.55rem] border border-[#d4af37]/60 bg-[#120b2c]/55"
+          class="relative flex h-full w-full flex-col items-center justify-center border border-[#d4af37]/60 bg-[#120b2c]/55"
+          :class="size === 'deck' ? 'rounded-[0.4rem]' : 'rounded-[0.55rem]'"
         >
-          <span
-            class="absolute top-1.5 left-1.5 h-2 w-2 border-t border-l border-[#d4af37]/80"
-          />
-          <span
-            class="absolute top-1.5 right-1.5 h-2 w-2 border-t border-r border-[#d4af37]/80"
-          />
-          <span
-            class="absolute bottom-1.5 left-1.5 h-2 w-2 border-b border-l border-[#d4af37]/80"
-          />
-          <span
-            class="absolute right-1.5 bottom-1.5 h-2 w-2 border-r border-b border-[#d4af37]/80"
-          />
+          <template v-if="size !== 'deck'">
+            <span
+              class="absolute top-1.5 left-1.5 h-2 w-2 border-t border-l border-[#d4af37]/80"
+            />
+            <span
+              class="absolute top-1.5 right-1.5 h-2 w-2 border-t border-r border-[#d4af37]/80"
+            />
+            <span
+              class="absolute bottom-1.5 left-1.5 h-2 w-2 border-b border-l border-[#d4af37]/80"
+            />
+            <span
+              class="absolute right-1.5 bottom-1.5 h-2 w-2 border-r border-b border-[#d4af37]/80"
+            />
+          </template>
 
           <svg
             viewBox="0 0 64 64"
             aria-hidden="true"
-            class="h-10 w-10 text-[#e6c667] transition-transform duration-500 group-hover:scale-110"
-            :class="{
-              'h-7 w-7': size === 'xs',
-              'h-14 w-14': size === 'lg',
-            }"
+            class="text-[#e6c667] transition-transform duration-500 group-hover:scale-110"
+            :class="
+              size === 'deck'
+                ? 'h-4 w-4 sm:h-5 sm:w-5'
+                : size === 'xs'
+                  ? 'h-7 w-7'
+                  : size === 'lg'
+                    ? 'h-14 w-14'
+                    : 'h-10 w-10'
+            "
           >
             <circle
               cx="32"
@@ -212,7 +242,12 @@ const handleClick = () => {
 
           <span
             v-if="backLabel"
-            class="mt-2 font-tarot-serif text-[10px] tracking-[0.2em] text-[#f3e6cc]/85"
+            class="font-tarot-serif text-[#f3e6cc]/85"
+            :class="
+              size === 'deck'
+                ? 'mt-1 text-[8px] tracking-[0.08em] sm:text-[9px]'
+                : 'mt-2 text-[10px] tracking-[0.2em]'
+            "
           >
             {{ backLabel }}
           </span>
@@ -250,7 +285,7 @@ const handleClick = () => {
                 class="font-tarot-serif font-bold tracking-[0.18em] text-[#221740]"
                 :class="size === 'xs' ? 'text-[10px]' : 'text-xs sm:text-sm'"
               >
-                {{ romanNumeral }}
+                {{ cardHeaderLabel }}
               </span>
               <span class="text-[9px] text-[#a77e22]">✦</span>
             </div>
@@ -319,7 +354,7 @@ const handleClick = () => {
               class="w-full border-t border-[#b99335]/45 pt-1 text-center font-tarot-serif font-semibold uppercase tracking-[0.18em] text-[#8d6818]"
               :class="size === 'xs' ? 'text-[7px]' : 'text-[9px]'"
             >
-              {{ card.arcana }} Arcana
+              {{ cardFooterLabel }}
             </div>
           </div>
 

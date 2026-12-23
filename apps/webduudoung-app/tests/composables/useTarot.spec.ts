@@ -14,12 +14,18 @@ describe('useTarot', () => {
     vi.restoreAllMocks();
   });
 
-  it('has at least 12 cards in tarot-data.json to support 10-card Celtic Cross', () => {
-    expect(cards.length).toBeGreaterThanOrEqual(12);
-    const uniqueIds = new Set(cards.map((c) => c.id));
-    expect(uniqueIds.size).toBe(cards.length);
+  it('contains the full 78-card tarot deck (22 Major + 56 Minor) with complete data', () => {
+    expect(cards).toHaveLength(78);
+    expect(cards.filter((c) => c.arcana === 'Major')).toHaveLength(22);
+    expect(cards.filter((c) => c.arcana === 'Minor')).toHaveLength(56);
+    expect(new Set(cards.map((c) => c.id)).size).toBe(78);
+    expect(new Set(cards.map((c) => c.image)).size).toBe(78);
     for (const card of cards) {
+      expect(card.upright.general.trim().length).toBeGreaterThan(0);
+      expect(card.upright.love.trim().length).toBeGreaterThan(0);
+      expect(card.upright.work.trim().length).toBeGreaterThan(0);
       expect(card.upright.money.trim().length).toBeGreaterThan(0);
+      expect(card.upright.advice.trim().length).toBeGreaterThan(0);
       expect(card.caution.general.trim().length).toBeGreaterThan(0);
       expect(card.caution.love.trim().length).toBeGreaterThan(0);
       expect(card.caution.work.trim().length).toBeGreaterThan(0);
@@ -80,6 +86,26 @@ describe('useTarot', () => {
     expect(tarot.drawnCards.value).toHaveLength(0);
     expect(tarot.deckVersion.value).toBe(previousVersion + 1);
     expect(tarot.remainingCount.value).toBe(10);
+  });
+
+  it('auto-picks remaining unique cards to complete the spread', () => {
+    const tarot = useTarot({
+      initialSpreadId: 'three-card',
+      shuffleDurationMs: 0,
+    });
+
+    // Pick 1 manually first, then auto-pick remaining 2
+    tarot.pickCard(tarot.deck.value[0]!.card.id);
+    expect(tarot.remainingCount.value).toBe(2);
+
+    const autoDrawn = tarot.autoPickRemaining();
+    expect(autoDrawn).toHaveLength(2);
+    expect(tarot.isReadingComplete.value).toBe(true);
+    expect(tarot.drawnCards.value).toHaveLength(3);
+    expect(new Set(tarot.drawnCards.value.map((d) => d.card.id)).size).toBe(3);
+
+    // Calling again once complete does nothing
+    expect(tarot.autoPickRemaining()).toHaveLength(0);
   });
 
   it('formats and copies reading summary to clipboard', async () => {

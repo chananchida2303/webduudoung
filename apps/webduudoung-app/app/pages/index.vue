@@ -33,24 +33,28 @@ const {
   selectSpread,
   shuffleDeck,
   pickCard,
+  autoPickRemaining,
   copyReadingSummary,
 } = useTarot({ deferInitialShuffle: true });
 
 const highlightedPosition = ref<number | null>(null);
 
 const getDeckSlotStyle = (slotIndex: number) => {
-  const total = deck.value.length;
-  const centerIndex = (total - 1) / 2;
-  const offset = slotIndex - centerIndex;
-  const gatherX = Math.max(-260, Math.min(260, Math.round(-offset * 38)));
+  const rowSize = 26;
+  const rowIndex = Math.floor(slotIndex / rowSize);
+  const colIndex = slotIndex % rowSize;
+  const colOffset = colIndex - (rowSize - 1) / 2;
+  const gatherX = Math.max(-240, Math.min(240, Math.round(-colOffset * 18)));
+  const gatherY = (1 - rowIndex) * 84;
   const direction = slotIndex % 2 === 0 ? -1 : 1;
   const splitX = direction * (44 + (slotIndex % 3) * 10);
-  const liftY = slotIndex % 2 === 0 ? -18 : -8;
+  const liftY = slotIndex % 2 === 0 ? -16 : -6;
   const rotation = direction * (6 + (slotIndex % 3) * 2);
-  const delayMs = (slotIndex % 7) * 22;
+  const delayMs = (colIndex % 7) * 18 + rowIndex * 28;
 
   return {
     '--shuffle-gather-x': `${gatherX}px`,
+    '--shuffle-gather-y': `${gatherY}px`,
     '--shuffle-split-x': `${splitX}px`,
     '--shuffle-lift-y': `${liftY}px`,
     '--shuffle-rot': `${rotation}deg`,
@@ -294,27 +298,42 @@ const handleSelectPosition = (positionIndex: number) => {
           </div>
 
           <div
-            data-selection-status
-            class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
-            :style="
-              isReadingComplete
-                ? 'background: var(--tarot-status-done-bg); border-color: var(--tarot-status-done-border); color: var(--tarot-status-done-text);'
-                : 'background: var(--tarot-status-pending-bg); border-color: var(--tarot-status-pending-border); color: var(--tarot-status-pending-text);'
-            "
+            class="flex flex-wrap items-center justify-center gap-2.5 sm:justify-end"
           >
-            <span v-if="isShuffling" class="inline-flex items-center gap-2">
-              <span aria-hidden="true" class="inline-block animate-spin"
-                >✦</span
-              >
-              <span>กำลังสับไพ่และจัดเรียงสำรับ...</span>
-            </span>
-            <span v-else-if="!isReadingComplete">
-              กรุณาเลือกไพ่อีก {{ remainingCount }} ใบ
-            </span>
-            <span v-else>
-              เลือกไพ่ครบ {{ totalNeeded }} ใบแล้ว
-              เลื่อนลงเพื่ออ่านคำทำนายด้านล่าง
-            </span>
+            <button
+              type="button"
+              data-auto-pick-button
+              :disabled="isShuffling || isReadingComplete"
+              class="option-card inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all disabled:cursor-not-allowed disabled:opacity-45"
+              @click="autoPickRemaining()"
+            >
+              <span aria-hidden="true">✦</span>
+              <span>สุ่มเลือกให้อัตโนมัติ</span>
+            </button>
+
+            <div
+              data-selection-status
+              class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
+              :style="
+                isReadingComplete
+                  ? 'background: var(--tarot-status-done-bg); border-color: var(--tarot-status-done-border); color: var(--tarot-status-done-text);'
+                  : 'background: var(--tarot-status-pending-bg); border-color: var(--tarot-status-pending-border); color: var(--tarot-status-pending-text);'
+              "
+            >
+              <span v-if="isShuffling" class="inline-flex items-center gap-2">
+                <span aria-hidden="true" class="inline-block animate-spin"
+                  >✦</span
+                >
+                <span>กำลังสับไพ่และจัดเรียงสำรับ...</span>
+              </span>
+              <span v-else-if="!isReadingComplete">
+                กรุณาเลือกไพ่อีก {{ remainingCount }} ใบ
+              </span>
+              <span v-else>
+                เลือกไพ่ครบ {{ totalNeeded }} ใบแล้ว
+                เลื่อนลงเพื่ออ่านคำทำนายด้านล่าง
+              </span>
+            </div>
           </div>
         </div>
 
@@ -323,7 +342,7 @@ const handleSelectPosition = (positionIndex: number) => {
           <div
             v-if="isShuffling"
             aria-hidden="true"
-            class="tarot-shuffle-aura pointer-events-none absolute top-1/2 left-1/2 z-0 h-32 w-72 rounded-full blur-2xl"
+            class="tarot-shuffle-aura pointer-events-none absolute top-1/2 left-1/2 z-0 h-44 w-80 rounded-full blur-2xl"
             style="
               background: radial-gradient(
                 circle,
@@ -334,24 +353,26 @@ const handleSelectPosition = (positionIndex: number) => {
             "
           />
 
-          <div class="tarot-deck-scroll relative z-10 overflow-x-auto pb-2">
+          <!-- Zero-scroll 3-Row Tiered Deck (26 x 3 desktop, 13 x 6 mobile) -->
+          <div class="relative z-10 px-4 pt-5 pb-3 sm:px-6">
             <div
               data-overlapping-deck
+              data-tiered-deck
               :data-shuffling="isShuffling ? 'true' : 'false'"
-              class="mx-auto flex w-max items-center justify-center px-10 pt-9 pb-5"
+              class="tarot-tiered-deck mx-auto w-full"
             >
               <div
                 v-for="slot in deck"
                 :key="`${deckVersion}-${slot.slotIndex}`"
                 :style="getDeckSlotStyle(slot.slotIndex)"
-                class="relative -ml-10 transition-all duration-300 first:ml-0 sm:-ml-9 md:-ml-8"
+                class="relative transition-all duration-200"
                 :class="[
                   isShuffling ? 'tarot-deck-slot--shuffling' : '',
                   slot.isPicked
-                    ? 'pointer-events-none z-0 translate-y-3 scale-90 opacity-15'
+                    ? 'pointer-events-none z-0 translate-y-2 scale-85 opacity-15'
                     : isShuffling
                       ? 'pointer-events-none z-10 opacity-100'
-                      : 'z-10 opacity-100 hover:z-30 hover:-translate-y-4 focus-within:z-30 focus-within:-translate-y-4',
+                      : 'z-10 opacity-100 hover:z-40 hover:-translate-y-3 hover:scale-110 focus-within:z-40 focus-within:-translate-y-3 focus-within:scale-110',
                 ]"
               >
                 <TarotCard
@@ -362,7 +383,7 @@ const handleSelectPosition = (positionIndex: number) => {
                   :disabled="slot.isPicked || isReadingComplete || isShuffling"
                   :is-shuffling="isShuffling"
                   :back-label="String(slot.slotIndex + 1).padStart(2, '0')"
-                  size="xs"
+                  size="deck"
                   :data-deck-slot="slot.slotIndex"
                   :aria-label="`เลือกไพ่ใบที่ ${slot.slotIndex + 1} จากกอง`"
                   @select="pickCard(slot.card.id)"
@@ -374,9 +395,11 @@ const handleSelectPosition = (positionIndex: number) => {
 
         <p
           v-if="!hasDrawnAny"
-          class="mt-5 text-center text-xs text-(--tarot-text-muted)"
+          class="mt-4 text-center text-xs text-(--tarot-text-muted)"
         >
           สูดหายใจลึกๆ นึกถึงคำถาม แล้วคลิกเลือกไพ่ใบที่ดึงดูดสายตาคุณทีละใบ
+          หรือกดปุ่ม “สุ่มเลือกให้อัตโนมัติ” (แสดงครบทั้ง
+          {{ totalDeckSize }} ใบ)
         </p>
       </section>
 

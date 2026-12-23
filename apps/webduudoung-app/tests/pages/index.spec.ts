@@ -71,6 +71,15 @@ describe('IndexPage', () => {
       'กรุณาเลือกไพ่อีก 1 ใบ',
     );
 
+    // Auto-pick button completes the spread automatically
+    expect(wrapper.find('[data-tiered-deck]').exists()).toBe(true);
+    const autoPickBtn = wrapper.find('[data-auto-pick-button]');
+    expect(autoPickBtn.exists()).toBe(true);
+    await autoPickBtn.trigger('click');
+    expect(wrapper.find('[data-selection-status]').text()).toContain(
+      'เลือกไพ่ครบ 1 ใบแล้ว',
+    );
+
     // Theme toggle switches from Lavender Mist (light) to Dark Mode and back
     const themeToggle = wrapper.find('[data-theme-toggle]');
     expect(themeToggle.exists()).toBe(true);

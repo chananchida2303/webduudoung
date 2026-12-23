@@ -209,6 +209,32 @@ export function useTarot(options: UseTarotOptions = {}) {
     return drawn;
   };
 
+  const autoPickRemaining = (): DrawnTarotCard[] => {
+    if (isShuffling.value || isReadingComplete.value) {
+      return [];
+    }
+
+    const needed = remainingCount.value;
+    if (needed <= 0) {
+      return [];
+    }
+
+    const available = deck.value.filter((slot) => !slot.isPicked);
+    const chosenSlots = fisherYatesShuffle(available, randomFn).slice(
+      0,
+      needed,
+    );
+
+    const newlyDrawn: DrawnTarotCard[] = [];
+    for (const slot of chosenSlots) {
+      const drawn = pickCard(slot.card.id);
+      if (drawn) {
+        newlyDrawn.push(drawn);
+      }
+    }
+    return newlyDrawn;
+  };
+
   const buildSummaryText = () =>
     formatReadingSummary({
       spread: currentSpread.value,
@@ -296,6 +322,7 @@ export function useTarot(options: UseTarotOptions = {}) {
     selectSpread,
     shuffleDeck,
     pickCard,
+    autoPickRemaining,
     buildSummaryText,
     copyReadingSummary,
   };

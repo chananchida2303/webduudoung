@@ -12,7 +12,7 @@ apps/webduudoung-app/
 ├── app/
 │   ├── data/
 │   │   ├── spreads.ts             # รูปแบบการเปิดไพ่ 1 ใบ / 3 ใบ / 10 ใบ (Celtic Cross)
-│   │   └── tarot-data.json        # ข้อมูลไพ่และคำทำนาย (มีตัวอย่าง 14 ใบ พร้อมเติมจนครบ 78 ใบ)
+│   │   └── tarot-data.json        # ข้อมูลไพ่และคำทำนายครบทั้ง 78 ใบ (Major 22 + Minor 56)
 │   ├── types/
 │   │   └── tarot.ts               # TypeScript interfaces
 │   ├── composables/

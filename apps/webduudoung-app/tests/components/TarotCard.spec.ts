@@ -32,4 +32,19 @@ describe('TarotCard', () => {
     expect(wrapper.text()).toContain(sampleCard.name_en);
     expect(wrapper.text()).toContain(sampleCard.name_th);
   });
+
+  it('renders court card label and suit footer for Minor Arcana cards', () => {
+    const minorCourtCard = (tarotDataJson as TarotCardData[]).find(
+      (c) => c.id === 'wands-13-queen-of-wands',
+    )!;
+    const wrapper = mount(TarotCard, {
+      props: {
+        card: minorCourtCard,
+        revealed: true,
+      },
+    });
+
+    expect(wrapper.text()).toContain('QUEEN');
+    expect(wrapper.text()).toContain('Wands • Minor');
+  });
 });
