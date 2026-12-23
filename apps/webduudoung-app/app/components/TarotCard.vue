@@ -287,10 +287,10 @@ const handleClick = () => {
                   size === 'xs'
                     ? 'text-[10px]'
                     : size === 'sm'
-                      ? 'text-[12px]'
+                      ? 'text-[11px]'
                       : size === 'lg'
-                        ? 'text-[16px]'
-                        : 'text-[13px] sm:text-[14px]'
+                        ? 'text-[15px]'
+                        : 'text-[12px] sm:text-[13px]'
                 "
               >
                 {{ cardHeaderLabel }}
@@ -334,10 +334,10 @@ const handleClick = () => {
                   size === 'xs'
                     ? 'text-[9px]'
                     : size === 'sm'
-                      ? 'text-[12px]'
+                      ? 'text-[11px]'
                       : size === 'lg'
-                        ? 'text-[20px]'
-                        : 'text-[14px] sm:text-[15px]'
+                        ? 'text-[19px]'
+                        : 'text-[13px] sm:text-[14px]'
                 "
               >
                 {{ card.name_en }}
@@ -348,10 +348,10 @@ const handleClick = () => {
                 class="mt-1 line-clamp-2 leading-snug font-medium text-[#463664]"
                 :class="
                   size === 'sm'
-                    ? 'text-[11px]'
+                    ? 'text-[10px]'
                     : size === 'lg'
-                      ? 'text-[16px]'
-                      : 'text-[13px] sm:text-[14px]'
+                      ? 'text-[15px]'
+                      : 'text-[12px] sm:text-[13px]'
                 "
               >
                 {{ card.name_th }}

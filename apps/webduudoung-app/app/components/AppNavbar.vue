@@ -77,7 +77,7 @@ const isActive = (to: string) => {
             WEBDUUDOUNG
           </div>
           <div
-            class="text-[12px] font-semibold tracking-[0.18em] uppercase text-(--tarot-nav-sub)"
+            class="text-[11px] font-semibold tracking-[0.18em] uppercase text-(--tarot-nav-sub)"
           >
             Tarot &amp; Daily Luck
           </div>
