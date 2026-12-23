@@ -37,7 +37,7 @@ export default defineNuxtConfig({
   nitro: {
     ...(process.env.NITRO_PRESET ? { preset: process.env.NITRO_PRESET } : {}),
     prerender: {
-      routes: ['/'],
+      routes: ['/', '/lucky-number'],
     },
     externals: {
       inline: [

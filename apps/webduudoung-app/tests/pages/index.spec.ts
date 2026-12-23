@@ -79,17 +79,5 @@ describe('IndexPage', () => {
     expect(wrapper.find('[data-selection-status]').text()).toContain(
       'เลือกไพ่ครบ 1 ใบแล้ว',
     );
-
-    // Theme toggle switches from Lavender Mist (light) to Dark Mode and back
-    const themeToggle = wrapper.find('[data-theme-toggle]');
-    expect(themeToggle.exists()).toBe(true);
-    expect(themeToggle.text()).toContain('Dark Mode');
-
-    await themeToggle.trigger('click');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(themeToggle.text()).toContain('Lavender Mode');
-
-    await themeToggle.trigger('click');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 });

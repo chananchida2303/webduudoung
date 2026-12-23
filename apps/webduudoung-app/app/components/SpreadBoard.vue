@@ -303,7 +303,7 @@ const handleCardSelect = (index: number) => {
             >
               {{ getDrawn(pos.index)!.card.name_th }}
             </p>
-            <p class="text-[11px] text-[var(--tarot-text-muted)]">
+            <p class="text-xs text-[var(--tarot-text-muted)]">
               {{ getDrawn(pos.index)!.card.name_en }}
             </p>
           </div>
@@ -316,7 +316,7 @@ const handleCardSelect = (index: number) => {
               class="font-tarot-serif text-base text-[var(--tarot-gold)]/70"
               >{{ pos.index }}</span
             >
-            <span class="mt-1 text-[11px] text-[var(--tarot-text-muted)]"
+            <span class="mt-1 text-xs text-[var(--tarot-text-muted)]"
               >รอเปิดไพ่</span
             >
           </div>

@@ -1,5 +1,27 @@
 @import 'tailwindcss';
 
+@theme {
+  /* Upscaled Typography (+3px to +4px across all text roles for comfortable Thai reading) */
+  --text-xs: 0.9375rem; /* 15px (was 12px) */
+  --text-xs--line-height: 1.45;
+  --text-sm: 1.0625rem; /* 17px (was 14px) */
+  --text-sm--line-height: 1.5;
+  --text-base: 1.1875rem; /* 19px (was 16px) */
+  --text-base--line-height: 1.6;
+  --text-lg: 1.375rem; /* 22px (was 18px) */
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem; /* 24px (was 20px) */
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.75rem; /* 28px (was 24px) */
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 2.125rem; /* 34px (was 30px) */
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.5rem; /* 40px (was 36px) */
+  --text-4xl--line-height: 1.2;
+  --text-5xl: 3.25rem; /* 52px (was 48px) */
+  --text-5xl--line-height: 1.15;
+}
+
 @layer base {
   /* ==========================================================================
      Default Theme: Lavender Mist (Light, Modern, Approachable Mystic)
@@ -137,10 +159,33 @@
     --tarot-center-pill-2-border: #e5b396;
     --tarot-center-pill-2-text: #9c3f1d;
 
-    --tarot-theme-btn-bg: rgba(255, 255, 255, 0.88);
-    --tarot-theme-btn-border: #d9c9f0;
-    --tarot-theme-btn-text: #3d2a78;
+    --tarot-theme-btn-bg: rgba(255, 253, 248, 0.88);
+    --tarot-theme-btn-border: #d8c290;
+    --tarot-theme-btn-text: #3e2978;
     --tarot-scrollbar: rgba(139, 92, 246, 0.32);
+
+    /* Editorial Navbar (Lavender–Cream Gradient) */
+    --tarot-nav-bg: linear-gradient(
+      115deg,
+      rgba(235, 224, 252, 0.95) 0%,
+      rgba(246, 239, 250, 0.94) 52%,
+      rgba(252, 242, 220, 0.95) 100%
+    );
+    --tarot-nav-border: #d9c6ef;
+    --tarot-nav-shadow: 0 10px 26px rgba(109, 77, 184, 0.1);
+    --tarot-nav-divider: rgba(155, 126, 214, 0.32);
+    --tarot-nav-text: #655785;
+    --tarot-nav-text-active: #271950;
+    --tarot-nav-accent: #ba8c25;
+    --tarot-nav-sub: #6c5a94;
+    --tarot-brand-gradient: linear-gradient(
+      90deg,
+      #2a1863 0%,
+      #583db5 55%,
+      #9a6e14 100%
+    );
+    --tarot-brand-star-from: #5c3fc2;
+    --tarot-brand-star-to: #c49a3a;
   }
 
   /* ==========================================================================
@@ -291,10 +336,33 @@
     --tarot-center-pill-2-border: rgba(252, 211, 77, 0.5);
     --tarot-center-pill-2-text: #fde68a;
 
-    --tarot-theme-btn-bg: rgba(26, 17, 58, 0.85);
-    --tarot-theme-btn-border: rgba(212, 175, 55, 0.45);
+    --tarot-theme-btn-bg: rgba(26, 17, 58, 0.88);
+    --tarot-theme-btn-border: rgba(212, 175, 55, 0.42);
     --tarot-theme-btn-text: #f7e5b0;
     --tarot-scrollbar: rgba(212, 175, 55, 0.35);
+
+    /* Editorial Navbar (Midnight Mystic Dark Gradient) */
+    --tarot-nav-bg: linear-gradient(
+      115deg,
+      rgba(26, 18, 56, 0.94) 0%,
+      rgba(18, 14, 44, 0.94) 55%,
+      rgba(28, 22, 52, 0.95) 100%
+    );
+    --tarot-nav-border: rgba(212, 175, 55, 0.26);
+    --tarot-nav-shadow: 0 12px 30px rgba(4, 2, 14, 0.55);
+    --tarot-nav-divider: rgba(212, 175, 55, 0.24);
+    --tarot-nav-text: #b9ad97;
+    --tarot-nav-text-active: #f7e5b0;
+    --tarot-nav-accent: #d4af37;
+    --tarot-nav-sub: #c9bda6;
+    --tarot-brand-gradient: linear-gradient(
+      90deg,
+      #fff3cc 0%,
+      #e5be58 65%,
+      #f7e5b0 100%
+    );
+    --tarot-brand-star-from: #fff3cc;
+    --tarot-brand-star-to: #d4af37;
   }
 
   html {
@@ -305,6 +373,8 @@
 
   body {
     font-family: 'Noto Sans Thai', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     background: var(--tarot-page-gradient);
     min-height: 100vh;
     color: var(--tarot-text);
@@ -321,6 +391,24 @@
 
   .hero-title-gradient {
     background-image: var(--tarot-hero-title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tarot-navbar {
+    background: var(--tarot-nav-bg);
+    border-bottom: 1px solid var(--tarot-nav-border);
+    box-shadow: var(--tarot-nav-shadow);
+    backdrop-filter: blur(14px);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .tarot-brand-gradient {
+    background-image: var(--tarot-brand-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

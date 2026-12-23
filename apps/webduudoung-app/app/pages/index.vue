@@ -4,13 +4,10 @@ import ReadingResult from '~/components/ReadingResult.vue';
 import SpreadBoard from '~/components/SpreadBoard.vue';
 import TarotCard from '~/components/TarotCard.vue';
 import { useTarot } from '~/composables/useTarot';
-import { useTheme } from '~/composables/useTheme';
 
 useHead({
   title: 'ดูดวงไพ่ยิปซีออนไลน์',
 });
-
-const { isDark, toggleTheme } = useTheme();
 
 const {
   spreads,
@@ -85,55 +82,7 @@ const handleSelectPosition = (positionIndex: number) => {
       style="background: var(--tarot-hero-glow)"
     />
 
-    <main class="mx-auto max-w-6xl space-y-8 px-4 pt-6 sm:px-6 lg:px-8">
-      <!-- Top Bar: Dark Mode Switch -->
-      <div class="flex justify-end">
-        <button
-          type="button"
-          data-theme-toggle
-          :aria-pressed="isDark"
-          :aria-label="
-            isDark
-              ? 'สลับเป็นโหมดสว่าง (Lavender Mist)'
-              : 'สลับเป็นโหมดมืด (Midnight Mystic)'
-          "
-          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-(--tarot-theme-btn-border) bg-(--tarot-theme-btn-bg) px-4 py-2 text-xs font-semibold text-(--tarot-theme-btn-text) shadow-sm backdrop-blur-md transition-all hover:scale-[1.02] hover:border-(--tarot-gold)"
-          @click="toggleTheme"
-        >
-          <svg
-            v-if="!isDark"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            class="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <svg
-            v-else
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            class="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-          <span>{{ isDark ? 'Lavender Mode' : 'Dark Mode' }}</span>
-        </button>
-      </div>
-
+    <main class="mx-auto max-w-6xl space-y-8 px-4 pt-8 sm:px-6 lg:px-8">
       <!-- Hero Header -->
       <header class="text-center">
         <div
@@ -220,7 +169,7 @@ const handleSelectPosition = (positionIndex: number) => {
                   :key="cat.id"
                   type="button"
                   :data-category-option="cat.id"
-                  class="cursor-pointer rounded-xl px-3 py-2.5 text-center text-sm font-semibold"
+                  class="cursor-pointer rounded-xl px-2.5 py-2.5 text-center text-sm font-semibold whitespace-nowrap"
                   :class="
                     selectedCategory === cat.id
                       ? 'option-card--active'
@@ -241,7 +190,7 @@ const handleSelectPosition = (positionIndex: number) => {
                 <span class="block text-sm font-semibold text-(--tarot-text)">
                   สับไพ่อีกครั้ง
                 </span>
-                <span class="block text-[11px] text-(--tarot-text-muted)">
+                <span class="block text-xs text-(--tarot-text-muted)">
                   ล้างกระดานและสับสำรับใหม่
                 </span>
               </div>

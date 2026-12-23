@@ -283,7 +283,15 @@ const handleClick = () => {
               <span class="text-[9px] text-[#a77e22]">✦</span>
               <span
                 class="font-tarot-serif font-bold tracking-[0.18em] text-[#221740]"
-                :class="size === 'xs' ? 'text-[10px]' : 'text-xs sm:text-sm'"
+                :class="
+                  size === 'xs'
+                    ? 'text-[10px]'
+                    : size === 'sm'
+                      ? 'text-[12px]'
+                      : size === 'lg'
+                        ? 'text-[16px]'
+                        : 'text-[13px] sm:text-[14px]'
+                "
               >
                 {{ cardHeaderLabel }}
               </span>
@@ -326,10 +334,10 @@ const handleClick = () => {
                   size === 'xs'
                     ? 'text-[9px]'
                     : size === 'sm'
-                      ? 'text-[11px]'
+                      ? 'text-[12px]'
                       : size === 'lg'
-                        ? 'text-lg'
-                        : 'text-xs sm:text-sm'
+                        ? 'text-[20px]'
+                        : 'text-[14px] sm:text-[15px]'
                 "
               >
                 {{ card.name_en }}
@@ -340,10 +348,10 @@ const handleClick = () => {
                 class="mt-1 line-clamp-2 leading-snug font-medium text-[#463664]"
                 :class="
                   size === 'sm'
-                    ? 'text-[10px]'
+                    ? 'text-[11px]'
                     : size === 'lg'
-                      ? 'text-sm'
-                      : 'text-[11px] sm:text-xs'
+                      ? 'text-[16px]'
+                      : 'text-[13px] sm:text-[14px]'
                 "
               >
                 {{ card.name_th }}
@@ -352,7 +360,13 @@ const handleClick = () => {
 
             <div
               class="w-full border-t border-[#b99335]/45 pt-1 text-center font-tarot-serif font-semibold uppercase tracking-[0.18em] text-[#8d6818]"
-              :class="size === 'xs' ? 'text-[7px]' : 'text-[9px]'"
+              :class="
+                size === 'xs'
+                  ? 'text-[8px]'
+                  : size === 'sm'
+                    ? 'text-[9px]'
+                    : 'text-[10px]'
+              "
             >
               {{ cardFooterLabel }}
             </div>
