@@ -36,7 +36,7 @@ onMounted(() => {
     <!-- Decorative Ambient Glow -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-112 w-192 -translate-x-1/2 rounded-full blur-3xl"
+      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-112 w-3xl -translate-x-1/2 rounded-full blur-3xl"
       style="background: var(--tarot-hero-glow)"
     />
 
@@ -44,7 +44,7 @@ onMounted(() => {
       <!-- Hero Header -->
       <header class="text-center">
         <div
-          class="inline-flex items-center gap-2 rounded-full border border-[var(--tarot-badge-border)] bg-[var(--tarot-badge-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--tarot-badge-text)]"
+          class="inline-flex items-center gap-2 rounded-full border border-(--tarot-badge-border) bg-(--tarot-badge-bg) px-4 py-1.5 text-xs font-semibold text-(--tarot-badge-text)"
         >
           <span>✧</span>
           <span class="font-tarot-serif tracking-[0.2em] uppercase"
@@ -58,14 +58,14 @@ onMounted(() => {
           สุ่มเลขประจำวัน
         </h1>
         <p
-          class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--tarot-text-muted)] sm:text-base"
+          class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--tarot-text-muted) sm:text-base"
         >
           ลูกเล่นสุ่มเลขนำโชคแบบสนุกๆ ประจำวัน
           เลือกรูปแบบที่ต้องการแล้วกดสุ่มได้ทันที
         </p>
         <p
           v-if="displayDate"
-          class="mt-2 text-xs font-medium text-[var(--tarot-label)]"
+          class="mt-2 text-xs font-medium text-(--tarot-label)"
         >
           {{ displayDate }}
         </p>
@@ -77,7 +77,7 @@ onMounted(() => {
         class="mystic-panel rounded-3xl p-5 sm:p-7"
       >
         <p
-          class="text-xs font-bold tracking-wider text-[var(--tarot-label)] uppercase"
+          class="text-xs font-bold tracking-wider text-(--tarot-label) uppercase"
         >
           1. เลือกรูปแบบเลขที่ต้องการสุ่ม
         </p>
@@ -116,7 +116,7 @@ onMounted(() => {
         class="mystic-panel rounded-3xl p-6 text-center sm:p-10"
       >
         <p
-          class="font-tarot-serif text-xs uppercase tracking-[0.26em] text-[var(--tarot-label)]"
+          class="font-tarot-serif text-xs uppercase tracking-[0.26em] text-(--tarot-label)"
         >
           {{ currentModeOption.label }}
         </p>
@@ -133,7 +133,7 @@ onMounted(() => {
             class="w-full"
           >
             <p
-              class="mb-3 text-xs font-semibold tracking-wide text-[var(--tarot-text-muted)]"
+              class="mb-3 text-xs font-semibold tracking-wide text-(--tarot-text-muted)"
             >
               {{ group.label }}
             </p>
@@ -161,12 +161,12 @@ onMounted(() => {
         <div
           v-else
           data-lucky-empty
-          class="mx-auto mt-6 flex max-w-md flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--tarot-placeholder-border)] bg-[var(--tarot-placeholder-bg)] px-6 py-10"
+          class="mx-auto mt-6 flex max-w-md flex-col items-center justify-center rounded-2xl border-2 border-dashed border-(--tarot-placeholder-border) bg-(--tarot-placeholder-bg) px-6 py-10"
         >
-          <span class="font-tarot-serif text-4xl text-[var(--tarot-gold)]"
+          <span class="font-tarot-serif text-4xl text-(--tarot-gold)"
             >✧</span
           >
-          <p class="mt-3 text-sm font-medium text-[var(--tarot-text-muted)]">
+          <p class="mt-3 text-sm font-medium text-(--tarot-text-muted)">
             กดปุ่มด้านล่างเพื่อสุ่ม{{ currentModeOption.label }}ของคุณ
           </p>
         </div>
@@ -251,15 +251,15 @@ onMounted(() => {
         class="mystic-panel rounded-3xl p-5 sm:p-6"
       >
         <div
-          class="mb-4 flex items-center justify-between gap-2 border-b border-[var(--tarot-divider)] pb-3"
+          class="mb-4 flex items-center justify-between gap-2 border-b border-(--tarot-divider) pb-3"
         >
-          <h2 class="text-base font-bold text-[var(--tarot-text)]">
+          <h2 class="text-base font-bold text-(--tarot-text)">
             ประวัติการสุ่มล่าสุด ({{ history.length }} ครั้ง)
           </h2>
           <button
             type="button"
             data-clear-history
-            class="cursor-pointer text-xs font-semibold text-[var(--tarot-text-muted)] transition-colors hover:text-[var(--tarot-text)]"
+            class="cursor-pointer text-xs font-semibold text-(--tarot-text-muted) transition-colors hover:text-(--tarot-text)"
             @click="clearHistory()"
           >
             ล้างประวัติ
@@ -270,15 +270,15 @@ onMounted(() => {
           <li
             v-for="item in history"
             :key="item.id"
-            class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--tarot-surface-soft-border)] bg-[var(--tarot-surface-soft)] px-4 py-3 text-sm"
+            class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-(--tarot-surface-soft-border) bg-(--tarot-surface-soft) px-4 py-3 text-sm"
           >
             <div class="flex flex-wrap items-center gap-2">
               <span
-                class="rounded-full border border-[var(--tarot-badge-border)] bg-[var(--tarot-badge-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--tarot-badge-text)]"
+                class="rounded-full border border-(--tarot-badge-border) bg-(--tarot-badge-bg) px-2.5 py-0.5 text-xs font-semibold text-(--tarot-badge-text)"
               >
                 {{ item.modeLabel }}
               </span>
-              <span class="font-bold text-[var(--tarot-text-strong)]">
+              <span class="font-bold text-(--tarot-text-strong)">
                 {{
                   item.groups
                     .map((g) => `${g.label}: ${g.values.join(', ')}`)
@@ -286,7 +286,7 @@ onMounted(() => {
                 }}
               </span>
             </div>
-            <span class="text-xs text-[var(--tarot-text-muted)]">
+            <span class="text-xs text-(--tarot-text-muted)">
               {{ item.timeLabel }}
             </span>
           </li>
